@@ -49,6 +49,63 @@ def last_data_update_date() -> date | None:
         return None
 
 
+def renamed_event_slugs(current: set[str]) -> dict[str, str]:
+    """Old event slug → current slug, from the git rename history.
+
+    GitHub Pages can't send 301s, so every slug that ever got renamed
+    (wild-hybrid--2027-05 → wild-hybrid-lake-district-2027-05, *-tba →
+    *-2026-12 …) would stay a 404 in Google's index. Chains are followed
+    to the slug that exists today; renames to a since-deleted file are
+    dropped. Without git history → {}.
+    """
+    try:
+        out = subprocess.run(
+            ["git", "log", "--reverse", "-M", "--diff-filter=R",
+             "--name-status", "--format=", "--", "data/events/"],
+            capture_output=True, text=True, check=True, cwd=ROOT,
+        ).stdout
+    except (subprocess.CalledProcessError, FileNotFoundError):
+        return {}
+    step: dict[str, str] = {}
+    for line in out.splitlines():
+        parts = line.split("\t")
+        if len(parts) == 3 and parts[0].startswith("R"):
+            old, new = (Path(p).stem for p in parts[1:])
+            if old != new:
+                step[old] = new
+    result: dict[str, str] = {}
+    for old in step:
+        if old in current:
+            continue  # slug got reused → real page wins
+        target, seen = old, set()
+        while target in step and target not in seen:
+            seen.add(target)
+            target = step[target]
+        if target in current:
+            result[old] = target
+    return result
+
+
+def write_slug_redirects(redirects: dict[str, str], languages: list[str],
+                         site_url: str, base_path: str) -> None:
+    """Static redirect stubs (meta refresh 0 + canonical) — Google treats
+    these like a permanent redirect."""
+    for lang in languages:
+        out = DIST / lang / "events"
+        for old, new in redirects.items():
+            stub = out / f"{old}.html"
+            if stub.exists():
+                continue
+            href = f"{base_path}/{lang}/events/{new}.html"
+            stub.write_text(
+                "<!doctype html>\n<html><head><meta charset=\"utf-8\">\n"
+                f"<title>Weitergeleitet / Moved</title>\n"
+                f"<link rel=\"canonical\" href=\"{site_url}/{lang}/events/{new}.html\">\n"
+                f"<meta http-equiv=\"refresh\" content=\"0; url={href}\">\n"
+                f"</head><body><a href=\"{href}\">{new}</a></body></html>\n"
+            )
+
+
 def main() -> int:
     print("Loading data...")
     site = load_site(DATA)
@@ -85,6 +142,11 @@ def main() -> int:
         DIST, TEMPLATES, STATIC,
         last_data_update=last_update,
     )
+
+    redirects = renamed_event_slugs({e.slug for e in events})
+    write_slug_redirects(redirects, list(translations.keys()),
+                         site.url, site.base_path or "")
+    print(f"  {len(redirects)} redirect stubs for renamed event slugs")
 
     print("Writing feeds...")
     write_ics(events, DIST / "feed.ics", site.url)
