@@ -1,0 +1,20 @@
+slug: deka-santa-cruz-de-tenerife-2027-11
+name: DEKA TENERIFE 2027
+format: deka
+date_start: 2027-11-20
+date_end: 2027-11-21
+location:
+  city: Santa Cruz de Tenerife
+  country: "ES"
+  venue: "Centro de Atletismo de Tenerife, CIAT"
+  timezone: Atlantic/Canary
+  lat: 28.4461149
+  lon: -16.30997869
+url: "https://tickets-esdk.spartan.com/event/244"
+status: confirmed
+source: scraped
+source_id: "11866"
+categories:
+  - deka-fit-singles
+  - deka-fit-pairs
+  - deka-mile

@@ -1,0 +1,16 @@
+slug: deadly-dozen-waiblingen-2027-07
+name: "Deadly Dozen DE: Waiblingen"
+format: deadly-dozen
+date_start: 2027-07-17
+date_end: 2027-07-17
+location:
+  city: Waiblingen
+  country: "DE"
+  timezone: Europe/Berlin
+  lat: 48.825013
+  lon: 9.3288318
+url: "https://in.njuko.com/deadly-dozen-waiblingen---17-july"
+status: confirmed
+source: scraped
+source_id: ff8c1927-418c-462d-b552-47d3bc4510d5
+categories: []

@@ -1,0 +1,19 @@
+slug: deka-jsc-2026-12
+name: "DEKA STRONG & MILE: JSC CROSSFIT"
+format: deka
+date_start: 2026-12-12
+date_end: 2026-12-12
+location:
+  city: ""
+  country: "CH"
+  venue: JSC CROSSFIT
+  timezone: Europe/Zurich
+  lat: 46.5291068
+  lon: 6.59937012
+url: "https://tickets-chdk.spartan.com/event/9"
+status: confirmed
+source: scraped
+source_id: "11875"
+categories:
+  - deka-mile
+  - deka-strong-singles

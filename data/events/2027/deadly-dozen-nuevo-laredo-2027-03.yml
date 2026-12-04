@@ -1,0 +1,16 @@
+slug: deadly-dozen-nuevo-laredo-2027-03
+name: "Deadly Dozen MX: Nuevo Laredo"
+format: deadly-dozen
+date_start: 2027-03-07
+date_end: 2027-03-07
+location:
+  city: Nuevo Laredo
+  country: "MX"
+  timezone: America/Matamoros
+  lat: 27.4780133
+  lon: -99.4892364
+url: "https://in.njuko.com/deadly-dozen-nuevo-laredo-20270307"
+status: confirmed
+source: scraped
+source_id: bdc224d5-8dfa-405e-a99d-07bf37c68da6
+categories: []

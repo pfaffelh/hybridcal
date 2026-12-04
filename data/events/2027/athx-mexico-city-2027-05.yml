@@ -1,0 +1,15 @@
+slug: athx-mexico-city-2027-05
+name: ATHX MEXICO CITY 2027
+format: athx
+date_start: 2027-05-15
+date_end: 2027-05-15
+location:
+  city: Mexico City
+  country: "MX"
+  venue: Centro Banamex
+  timezone: America/Mexico_City
+url: "https://athxgames.com/events/01m3qd6fzn88yx2e6zvt6h41c6"
+status: confirmed
+source: scraped
+source_id: 01m3qd6fzn88yx2e6zvt6h41c6
+categories: []

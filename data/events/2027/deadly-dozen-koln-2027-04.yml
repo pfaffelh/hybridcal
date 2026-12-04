@@ -1,0 +1,16 @@
+slug: deadly-dozen-koln-2027-04
+name: "Deadly Dozen DE: Köln"
+format: deadly-dozen
+date_start: 2027-04-24
+date_end: 2027-04-24
+location:
+  city: Köln
+  country: "DE"
+  timezone: Europe/Berlin
+  lat: 50.9437935
+  lon: 7.0307998
+url: "https://in.njuko.com/deadly-dozen-koln---24-april-27"
+status: confirmed
+source: scraped
+source_id: 2c7fede2-58c6-4b7a-a94b-896086ccc52f
+categories: []
