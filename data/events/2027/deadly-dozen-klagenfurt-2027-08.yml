@@ -1,12 +1,12 @@
 slug: deadly-dozen-klagenfurt-2027-08
-name: "Deadly Dozen AU: Klagenfurt"
+name: "Deadly Dozen AT: Klagenfurt"
 format: deadly-dozen
 date_start: 2027-08-21
 date_end: 2027-08-21
 location:
   city: Klagenfurt
-  country: "AU"
-  timezone: Australia/Sydney
+  country: "AT"
+  timezone: Europe/Vienna
   lat: 46.6068417
   lon: 14.2851319
 url: "https://in.njuko.com/deadly-dozen-klagenfurt---21-august-27"

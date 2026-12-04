@@ -72,6 +72,12 @@ Heutiges UA-Snippet, das überall durchkommt:
   (TRACK / STRONG / ERG / MILE / SPRINT / GROSS / SWIM / BARBELL / DFT / …).
 - `ticket_url`-Domains variieren: `in.njuko.com`, `in.deadlydozen.events`,
   `webtickets.co.za`.
+- ⚠ **`country_code` ist kein sauberes ISO:** Mix aus Eigen-Codes (`GE`/`UK`/
+  `SP`), alpha-2 und seit 2026-11 alpha-3 (`GER`, `AUS`, `AUT`, `USA`, `ESP`).
+  Alles explizit in `_DD_COUNTRY_TO_ISO` mappen — nie abschneiden (`GER[:2]`
+  = Georgien → alle DE-Events fielen ohne Zeitzone raus). Teils auch schlicht
+  falsch (Gent kam als `NL` mit NL-Landesmitte-Koordinaten). Mehrzonen-Länder
+  (AU/US/CA/MX) bekommen die Zeitzone aus lat/lon (`_region_tz`).
 - Gotchas: Akzente (Málaga, Nürnberg → "NURNBURG"), Gqeberha-Schreibweise,
   Venue-statt-Stadt ("LEE VALLEY" = unser London) → Datum+Land-Fallback.
 

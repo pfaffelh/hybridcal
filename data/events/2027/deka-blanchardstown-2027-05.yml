@@ -4,10 +4,10 @@ format: deka
 date_start: 2027-05-02
 date_end: 2027-05-03
 location:
-  city: "Blanchardstown,"
+  city: "Blanchardstown"
   country: "IE"
   venue: Sport Ireland National Indoor Arena
-  timezone: GB-Eire
+  timezone: Europe/Dublin
   lat: 53.39827683
   lon: -6.35977298
 url: "https://tickets-iedk.spartan.com/event/3"

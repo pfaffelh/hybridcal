@@ -63,6 +63,9 @@ _TZ_ALIAS = {
     "Canada/Mountain": "America/Edmonton",
     "Canada/Pacific": "America/Vancouver",
     "Canada/Atlantic": "America/Halifax",
+    "Hongkong": "Asia/Hong_Kong",
+    "GB-Eire": "Europe/Dublin",
+    "Eire": "Europe/Dublin",
 }
 
 # The API also emits fixed-offset zones for races on the meridian. Those
@@ -87,7 +90,33 @@ def _canonical_tz(tz: str, country: str) -> str:
         return _TZ_ALIAS[tz]
     if tz in _FIXED_OFFSET_TZ:
         return _MERIDIAN_COUNTRY_TZ.get(country, "")
+    # Other fixed-offset / abbreviation zones are just as wrong: "CET" has
+    # no city rules, and "Etc/GMT-7" (= UTC+7, POSIX sign!) came back for
+    # Mexico City. Fall back to the country's zone, else leave it empty.
+    if tz.startswith("Etc/") or tz in _ABBREV_TZ:
+        return _COUNTRY_TZ_FALLBACK.get(country, "")
     return tz
+
+
+_ABBREV_TZ = {"CET", "MET", "EET", "WET", "EST", "MST", "HST",
+              "EST5EDT", "CST6CDT", "MST7MDT", "PST8PDT"}
+
+# Single-zone countries (plus MX's main zone) for the fallback above.
+# Multi-zone countries are deliberately missing → '' → reported.
+_COUNTRY_TZ_FALLBACK = {
+    **_MERIDIAN_COUNTRY_TZ,
+    "DE": "Europe/Berlin", "AT": "Europe/Vienna", "CH": "Europe/Zurich",
+    "FR": "Europe/Paris", "IT": "Europe/Rome", "ES": "Europe/Madrid",
+    "NL": "Europe/Amsterdam", "BE": "Europe/Brussels", "PL": "Europe/Warsaw",
+    "CZ": "Europe/Prague", "HU": "Europe/Budapest", "GR": "Europe/Athens",
+    "SE": "Europe/Stockholm", "NO": "Europe/Oslo", "DK": "Europe/Copenhagen",
+    "FI": "Europe/Helsinki", "HK": "Asia/Hong_Kong", "SG": "Asia/Singapore",
+    "MY": "Asia/Kuala_Lumpur", "TH": "Asia/Bangkok", "PH": "Asia/Manila",
+    "JP": "Asia/Tokyo", "KR": "Asia/Seoul", "TW": "Asia/Taipei",
+    "IN": "Asia/Kolkata", "AE": "Asia/Dubai", "SA": "Asia/Riyadh",
+    "IL": "Asia/Jerusalem", "ZA": "Africa/Johannesburg", "NZ": "Pacific/Auckland",
+    "MX": "America/Mexico_City",
+}
 
 
 CATEGORY_MAP = {

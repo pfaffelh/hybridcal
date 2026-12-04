@@ -68,6 +68,12 @@ CITY_TZ = {
         "las-vegas": "America/Los_Angeles", "san-francisco": "America/Los_Angeles",
         "seattle": "America/Los_Angeles", "portland": "America/Los_Angeles",
     },
+    "MX": {
+        "mexico-city": "America/Mexico_City",
+        "ciudad-de-mexico": "America/Mexico_City",
+        "guadalajara": "America/Mexico_City", "monterrey": "America/Monterrey",
+        "cancun": "America/Cancun", "tijuana": "America/Tijuana",
+    },
 }
 
 

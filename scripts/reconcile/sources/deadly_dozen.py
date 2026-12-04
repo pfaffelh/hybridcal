@@ -30,7 +30,6 @@ UA = "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 hybridcal-reconciler"
 # Reconciler only writes timezone for new YAMLs; existing YAMLs keep theirs.
 COUNTRY_TZ = {
     "AT": "Europe/Vienna",
-    "AU": "Australia/Sydney",
     "BE": "Europe/Brussels",
     "CH": "Europe/Zurich",
     "DE": "Europe/Berlin",
@@ -47,10 +46,63 @@ COUNTRY_TZ = {
     "SE": "Europe/Stockholm",
     "ZA": "Africa/Johannesburg",
     "AE": "Asia/Dubai",
-    "US": "America/New_York",
-    "CA": "America/Toronto",
+    "IN": "Asia/Kolkata",
     "NZ": "Pacific/Auckland",
 }
+
+
+def _region_tz(country: str, lat: float | None, lon: float | None) -> str:
+    """Multi-zone countries: pick the zone from the coordinates (DD rows
+    always carry lat/lon). Coarse boxes are good enough for the venues DD
+    uses; without coordinates → '' → reported in the PR body."""
+    if lat is None or lon is None:
+        return ""
+    if country == "AU":
+        if lon < 129:
+            return "Australia/Perth"
+        if lat > -29 and lon > 138:
+            return "Australia/Brisbane"      # Queensland: no DST
+        if lon < 141:
+            return "Australia/Adelaide"
+        if lat < -39.5:
+            return "Australia/Hobart"
+        if lat < -34 and lon < 150:
+            return "Australia/Melbourne"
+        return "Australia/Sydney"
+    if country == "US":
+        if lon < -114.5:
+            return "America/Los_Angeles"
+        if lon < -109 and lat < 37:
+            return "America/Phoenix"         # Arizona: no DST
+        if lon < -102:
+            return "America/Denver"
+        if lon < -85.5:
+            return "America/Chicago"
+        return "America/New_York"
+    if country == "CA":
+        if lon < -120:
+            return "America/Vancouver"
+        if lon < -110:
+            return "America/Edmonton"
+        if lon < -90:
+            return "America/Winnipeg"
+        if lon < -64:
+            return "America/Toronto"
+        return "America/Halifax"
+    if country == "MX":
+        # Border cities (Nuevo Laredo, Reynosa, Matamoros) keep US DST.
+        if lat > 26.5 and lon > -101:
+            return "America/Matamoros"
+        if lon < -114.5:
+            return "America/Tijuana"
+        if lon > -89.5 and lat < 22:
+            return "America/Cancun"          # Quintana Roo: UTC-5
+        return "America/Mexico_City"
+    return ""
+
+
+def _timezone(country: str, lat: float | None, lon: float | None) -> str:
+    return COUNTRY_TZ.get(country) or _region_tz(country, lat, lon)
 
 
 SELECT_COLUMNS = [
@@ -109,6 +161,8 @@ CITY_ALIAS = {
     "crystal palace": "London",
     "nurnburg":       "Nuremberg",
     "gqerberha":      "Gqeberha",
+    # MX row names the stadium instead of the city (ticket slug: nuevo-laredo)
+    "estadio univdad deportiva benito juárez": "Nuevo Laredo",
 }
 
 
@@ -129,12 +183,24 @@ def _row_city(row: dict) -> str:
 # 'AU' collides with Australia, so disambiguate by latitude: Austria > 0,
 # Australia < 0. The map is intentionally narrow — only entries observed
 # in the live data are listed.
+#
+# Since ~2026-11 Supabase also mixes in ISO alpha-3 codes (GER, AUS, AUT,
+# USA, ESP). Those must be mapped explicitly — the old `cc[:2]` fallback
+# turned GER into GE (= Georgia → no timezone, German events silently
+# skipped) and AUT into AU (Klagenfurt landed in Australia/Sydney).
 _DD_COUNTRY_TO_ISO = {
     "GE": "DE",  # Germany
     "UK": "GB",  # United Kingdom
     "IR": "IE",  # Ireland
     "SA": "ZA",  # South Africa
     "SP": "ES",  # Spain
+    # alpha-3
+    "GER": "DE", "DEU": "DE", "AUT": "AT", "AUS": "AU", "USA": "US",
+    "ESP": "ES", "GBR": "GB", "IRL": "IE", "ZAF": "ZA", "FRA": "FR",
+    "ITA": "IT", "NLD": "NL", "NED": "NL", "BEL": "BE", "CHE": "CH",
+    "SUI": "CH", "SWE": "SE", "DNK": "DK", "DEN": "DK", "POL": "PL",
+    "PRT": "PT", "POR": "PT", "MLT": "MT", "NZL": "NZ", "CAN": "CA",
+    "MEX": "MX", "IND": "IN", "ARE": "AE", "UAE": "AE",
 }
 
 
@@ -150,7 +216,9 @@ def _row_country(row: dict) -> str:
         except (TypeError, ValueError):
             lat = 0.0
         return "AT" if lat > 0 else "AU"
-    return cc[:2]
+    # Unknown code: pass it through unchanged rather than truncating — no
+    # timezone matches, so the event lands in the PR body with the raw code.
+    return cc
 
 
 def _row_url(row: dict) -> str:
@@ -207,7 +275,7 @@ def fetch() -> list[SourceRecord]:
         except (TypeError, ValueError):
             lat = lon = None
         url = _row_url(canon) or next((_row_url(r) for r in rs_sorted if _row_url(r)), "")
-        tz = COUNTRY_TZ.get(country, "")
+        tz = _timezone(country, lat, lon)
         records.append(SourceRecord(
             source_id=_row_id(canon),
             format=FORMAT_ID,
