@@ -1,0 +1,20 @@
+slug: deka-sevilla-2027-05
+name: DEKA SEVILLA 2027
+format: deka
+date_start: 2027-05-22
+date_end: 2027-05-23
+location:
+  city: Sevilla
+  country: "ES"
+  venue: Fibes - Palacio de Congresos y Exposiciones Sevilla
+  timezone: Europe/Madrid
+  lat: 37.4041253
+  lon: -5.93404176
+url: "https://tickets-esdk.spartan.com/event/249"
+status: confirmed
+source: scraped
+source_id: "11899"
+categories:
+  - deka-fit-singles
+  - deka-fit-pairs
+  - deka-mile

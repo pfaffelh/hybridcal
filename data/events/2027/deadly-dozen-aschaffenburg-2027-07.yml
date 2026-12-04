@@ -1,0 +1,16 @@
+slug: deadly-dozen-aschaffenburg-2027-07
+name: "Deadly Dozen DE: Aschaffenburg"
+format: deadly-dozen
+date_start: 2027-07-03
+date_end: 2027-07-03
+location:
+  city: Aschaffenburg
+  country: "DE"
+  timezone: Europe/Berlin
+  lat: 49.9660122
+  lon: 9.1163615
+url: "https://in.njuko.com/deadly-dozen-aschaffenburg---03-july-27"
+status: confirmed
+source: scraped
+source_id: 49d15ff9-658f-4dc5-ac22-776f58c9b386
+categories: []

@@ -1,0 +1,16 @@
+slug: deadly-dozen-leipzig-2027-05
+name: "Deadly Dozen DE: Leipzig"
+format: deadly-dozen
+date_start: 2027-05-01
+date_end: 2027-05-01
+location:
+  city: Leipzig
+  country: "DE"
+  timezone: Europe/Berlin
+  lat: 51.377663
+  lon: 12.3730721
+url: "https://in.njuko.com/deadly-dozen-leipzig---01-may-27"
+status: confirmed
+source: scraped
+source_id: dcabcefd-35fe-49ad-846d-7fb887c01102
+categories: []
