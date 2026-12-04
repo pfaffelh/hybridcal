@@ -199,6 +199,12 @@ def _normalise(race: dict) -> SourceRecord | None:
     except (TypeError, ValueError):
         lat = lon = None
 
+    # The API tags Canary Islands races with Europe/Madrid — one hour off
+    # (Tenerife 2027-11). Islands are clearly separated by coordinates.
+    if country == "ES" and lat is not None and lon is not None \
+            and lat < 30 and lon < -13:
+        timezone = "Atlantic/Canary"
+
     return SourceRecord(
         source_id=str(race.get("id") or ""),
         format=FORMAT_ID,

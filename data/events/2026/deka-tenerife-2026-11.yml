@@ -7,7 +7,7 @@ location:
   city: Tenerife
   country: "ES"
   venue: DEKA Tenerife
-  timezone: Europe/Madrid
+  timezone: Atlantic/Canary
   lat: 28.293602
   lon: -16.85299881
 url: "https://tickets-esdk.spartan.com/event/168"
