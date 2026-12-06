@@ -225,12 +225,12 @@ privacy:
         On the map view, map tiles are loaded. Depending on the
         language version, they come from different providers: the
         German site uses OpenStreetMap Germany (FOSSGIS e.V.,
-        tile.openstreetmap.de); the English site uses CARTO
-        (basemaps.cartocdn.com). When loaded, your IP address is
+        tile.openstreetmap.de); the English site uses the
+        OpenStreetMap Foundation (tile.openstreetmap.org). When loaded, your IP address is
         transmitted to the respective provider. Legal basis:
         Art. 6 (1) (f) GDPR (map functionality).
         OSM Germany: https://www.openstreetmap.de/datenschutz.html
-        CARTO Privacy: https://carto.com/privacy
+        OSMF Privacy: https://osmfoundation.org/wiki/Privacy_Policy
     - heading: Submission form
       body: >
         The /submit page offers a contact form. When you submit, the

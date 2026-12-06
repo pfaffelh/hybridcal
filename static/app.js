@@ -245,9 +245,10 @@ function eventFilter() {
           maxZoom: 18,
         },
         en: {
-          url: 'https://{s}.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}{r}.png',
-          attribution: '© <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors © <a href="https://carto.com/attributions">CARTO</a>',
-          subdomains: 'abcd',
+          // CARTO basemaps require an API key since late 2026 → OSM standard tiles
+          url: 'https://tile.openstreetmap.org/{z}/{x}/{y}.png',
+          attribution: '© <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors',
+          subdomains: 'abc',  // unused (no {s} in URL)
           maxZoom: 19,
         },
       };

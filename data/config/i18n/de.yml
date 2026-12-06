@@ -231,12 +231,13 @@ privacy:
         Sprachversion kommen sie von unterschiedlichen Anbietern:
         Auf der deutschen Seite von OpenStreetMap Deutschland
         (FOSSGIS e.V., tile.openstreetmap.de), auf der englischen
-        Seite von CARTO (basemaps.cartocdn.com). Beim Laden wird
+        Seite von der OpenStreetMap Foundation
+        (tile.openstreetmap.org). Beim Laden wird
         deine IP-Adresse an den jeweiligen Anbieter übermittelt.
         Rechtsgrundlage: Art. 6 Abs. 1 lit. f DSGVO
         (Kartenfunktionalität).
         OSM Germany: https://www.openstreetmap.de/datenschutz.html
-        CARTO Privacy: https://carto.com/privacy
+        OSMF Privacy: https://osmfoundation.org/wiki/Privacy_Policy
     - heading: Submission-Formular
       body: >
         Auf der Seite /submit bieten wir ein Kontaktformular an. Beim
