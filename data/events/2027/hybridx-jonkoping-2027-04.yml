@@ -9,8 +9,8 @@ location:
   venue: Elmia
   lat: 57.7855
   lon: 14.2310
-url: https://hybridx.fit/en/purchase/019eb708-0a4b-7533-9447-e634e3712fa0
-status: tentative
+url: "https://hybridx.fit/en/checkout?event=event%3A019eb70a-408d-7314-8d78-9bef0c5efbbc"
+status: confirmed
 source: scraped
 categories:
   - singles-open-men
@@ -23,7 +23,7 @@ categories:
   - doubles-pro-men
   - doubles-pro-women
 notes: |
-  Saison 2026/27, Rennen 2 von 3. Anmeldung noch nicht geöffnet.
+  Saison 2026/27, Rennen 2 von 3.
 notes_en: |
-  Season 2026/27, race 2 of 3. Registration not open yet.
-source_id: 019eb708-0a4b-7533-9447-e634e3712fa0
+  Season 2026/27, race 2 of 3.
+source_id: 019eb70a-408d-7314-8d78-9bef0c5efbbc

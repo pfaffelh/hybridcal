@@ -190,18 +190,23 @@ Heutiges UA-Snippet, das überall durchkommt:
 - Farbe `#6bc299` = Logo-Mint (`APEX-GREEN.png`, = `--gcid-primary-color`).
 
 ### HybridX (SE, `format: hybridx`)
-- **Event-Liste:** <https://hybridx.fit/en> (Next.js-SSR, Termine + Stationen
-  im HTML). Pro Rennen eine Kauf-/Notify-Seite
-  `hybridx.fit/en/purchase/<uuid>` (= `url:`), dort Venue + Datum
-  ("@ Scandinavium · January 24, 2027"). "Get notified" statt Kauf =
-  Anmeldung noch zu → `status: tentative`.
+- **Event-Liste:** <https://hybridx.fit/en> (seit 2026-12 **SvelteKit**;
+  vorher Next.js mit `/en/purchase/<uuid>`-Links — die sind seitdem 404,
+  und die UUIDs haben sich beim Umbau geändert).
+- **Quelle = schema.org-JSON-LD:** pro kommendem Rennen ein
+  `<script type="application/ld+json">` mit `@type: SportsEvent`
+  (Stadt, Venue, `addressCountry`, `startDate`, `offers.url`,
+  `offers.availability`). Robuster als Markup-Parsing — bei einem
+  erneuten Redesign zuerst prüfen, ob das JSON-LD noch da ist.
+- `url:` = `hybridx.fit/en/checkout?event=event%3A<uuid>` (200, auch vor
+  Verkaufsstart). `InStock` → `confirmed`, `PreOrder` ("Notify me") →
+  `tentative`. Vergangene Rennen fehlen im JSON-LD.
 - 8 Stationen ohne Laufrunden dazwischen (Ergs + Curve-Laufband 2500 m);
   Pro-Gewichte stehen nur im Rulebook-PDF.
 - Farbe `#9d362f` = das rote "X" im Logo (`/hybridx-logo.png`).
-- **Reconciled** (`scripts/reconcile/sources/hybridx.py`): parst die
-  `<article>`-Karten der Startseite (stehen doppelt drin, Desktop + Mobil →
-  per UUID dedupliziert). `source_id` = Purchase-UUID; "Register" →
-  `confirmed`, "Get notified" → `tentative`; Venue "TBD" = fehlt.
+- **Reconciled** (`scripts/reconcile/sources/hybridx.py`): `source_id` =
+  Event-UUID aus `offers.url`; Venue "TBD" = fehlt (dann kein Geocoding,
+  keine Fake-Venue-Koordinaten).
 
 ### The Yoddha Race (IN, `format: other`)
 - **Event-Liste:** <https://theyoddharace.com/find-race> (Next.js-SSR).
