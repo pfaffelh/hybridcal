@@ -1,0 +1,16 @@
+slug: deadly-dozen-auckland-2027-04
+name: "Deadly Dozen NZ: Auckland"
+format: deadly-dozen
+date_start: 2027-04-17
+date_end: 2027-04-17
+location:
+  city: Auckland
+  country: "NZ"
+  timezone: Pacific/Auckland
+  lat: -36.860125
+  lon: 174.6362532
+url: "https://in.deadlydozen.events/deadly-dozen-auckland---17-april/"
+status: confirmed
+source: scraped
+source_id: c23fcaf6-8f50-4c87-9ee1-bfe87e6fd8b6
+categories: []
