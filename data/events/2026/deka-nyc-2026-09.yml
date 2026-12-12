@@ -6,7 +6,6 @@ date_end: 2026-09-27
 location:
   city: NYC
   country: "US"
-  timezone: America/New_York
   lat: 40.6971934
   lon: -74.3091584
 url: "https://tickets-usdk.spartan.com/event/2008"

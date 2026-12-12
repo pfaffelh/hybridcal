@@ -7,7 +7,6 @@ location:
   city: Miami
   country: "US"
   venue: Miami Beach Convention Center
-  timezone: America/New_York
 url: "https://athxgames.com/events/01m49ena5z6exns2wbwhz0as69"
 status: confirmed
 source: scraped

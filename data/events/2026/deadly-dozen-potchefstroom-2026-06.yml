@@ -6,7 +6,6 @@ date_end: 2026-06-13
 location:
   city: "Potchefstroom"
   country: "ZA"
-  timezone: Africa/Johannesburg
   lat: -26.707778
   lon: 27.095833
 url: https://www.webtickets.co.za/v2/event.aspx?itemid=1588358502

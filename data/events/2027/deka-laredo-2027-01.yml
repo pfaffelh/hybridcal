@@ -7,7 +7,6 @@ location:
   city: Laredo
   country: "US"
   venue: Buena Vista Sports Complex
-  timezone: America/Chicago
   lat: 27.4596
   lon: -99.4438
 url: "https://tickets-usda.spartan.com/event/2378"

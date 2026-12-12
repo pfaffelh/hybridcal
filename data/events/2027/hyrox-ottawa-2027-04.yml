@@ -6,7 +6,6 @@ date_end: 2027-04-25
 location:
   city: Ottawa
   country: "CA"
-  timezone: America/Toronto
   lat: 45.4208777
   lon: -75.6901106
 url: "https://hyrox.com/event/hyrox-ottawa-26-27/"

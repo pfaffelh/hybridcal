@@ -6,7 +6,6 @@ date_end: 2026-11-01
 location:
   city: "Mexico City"
   country: MX
-  timezone: America/Mexico_City
   lat: 19.320772
   lon: -99.151468
 url: https://hyrox.com/event/hyrox-mexico-city/

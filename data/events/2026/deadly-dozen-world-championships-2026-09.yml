@@ -7,7 +7,6 @@ location:
   city: "London"
   country: GB
   venue: "Crystal Palace National Sports Centre"
-  timezone: Europe/London
   lat: 51.420403
   lon: -0.069075
 url: "https://www.deadlydozen.com/deadly-dozen-world-championship"

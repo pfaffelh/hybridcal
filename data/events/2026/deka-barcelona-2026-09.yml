@@ -7,7 +7,6 @@ location:
   city: Barcelona
   country: "ES"
   venue: Complejo Deportivo Municipal Mar Bella
-  timezone: Europe/Madrid
   lat: 41.4000657
   lon: 2.20920731
 url: "https://tickets-esdk.spartan.com/event/150"

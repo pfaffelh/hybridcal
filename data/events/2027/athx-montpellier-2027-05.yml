@@ -7,7 +7,6 @@ location:
   city: Montpellier
   country: "FR"
   venue: Montpellier Exhibition Centre & Sud de France Arena
-  timezone: Europe/Paris
 url: "https://athxgames.com/events/01ktkxbvzg4bf5b0xp1vr4rgc9"
 status: confirmed
 source: scraped

@@ -6,7 +6,6 @@ date_end: 2026-12-20
 location:
   city: "Ghent"
   country: BE
-  timezone: Europe/Brussels
   lat: 51.053829
   lon: 3.725012
 url: https://hyrox.com/event/hyrox-gent/

@@ -6,7 +6,6 @@ date_end: 2026-11-15
 location:
   city: "Barcelona"
   country: ES
-  timezone: Europe/Madrid
   lat: 41.382580
   lon: 2.177073
 url: https://hyrox.com/event/hyrox-barcelona-2/

@@ -6,7 +6,6 @@ date_end: 2026-12-06
 location:
   city: "Milan"
   country: IT
-  timezone: Europe/Rome
   lat: 45.464194
   lon: 9.189635
 url: https://hyrox.com/event/hyrox-milan/

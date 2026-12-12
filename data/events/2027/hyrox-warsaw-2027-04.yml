@@ -6,7 +6,6 @@ date_end: 2027-04-11
 location:
   city: Warsaw
   country: "PL"
-  timezone: Europe/Warsaw
   lat: 52.2333742
   lon: 21.0711489
 url: "https://hyrox.com/event/hyrox-warsaw-26-27/"

@@ -47,78 +47,6 @@ COUNTRY_TO_ISO = {
     "South Africa": "ZA",
 }
 
-# The Spartan API mixes canonical IANA zones with deprecated aliases.
-# They resolve to the same offsets, but our data should carry one
-# spelling — the canonical one everything else in the repo uses.
-_TZ_ALIAS = {
-    "US/Eastern": "America/New_York",
-    "US/Central": "America/Chicago",
-    "US/Mountain": "America/Denver",
-    "US/Pacific": "America/Los_Angeles",
-    "US/Alaska": "America/Anchorage",
-    "US/Hawaii": "Pacific/Honolulu",
-    "US/Arizona": "America/Phoenix",
-    "Canada/Eastern": "America/Toronto",
-    "Canada/Central": "America/Winnipeg",
-    "Canada/Mountain": "America/Edmonton",
-    "Canada/Pacific": "America/Vancouver",
-    "Canada/Atlantic": "America/Halifax",
-    "Hongkong": "Asia/Hong_Kong",
-    "GB-Eire": "Europe/Dublin",
-    "Eire": "Europe/Dublin",
-}
-
-# The API also emits fixed-offset zones for races on the meridian. Those
-# are not merely unidiomatic, they're wrong for anything but midwinter:
-# GMT has no BST, so a July race in Farnborough would render an hour off.
-# Only the country can tell us the real zone.
-_FIXED_OFFSET_TZ = {"GMT", "UTC", "Etc/GMT", "Etc/UTC", "Etc/Greenwich"}
-_MERIDIAN_COUNTRY_TZ = {
-    "GB": "Europe/London",
-    "IE": "Europe/Dublin",
-    "PT": "Europe/Lisbon",
-    "IS": "Atlantic/Reykjavik",
-}
-
-
-def _canonical_tz(tz: str, country: str) -> str:
-    """Canonical IANA zone for what the Spartan API reports, or '' if we
-    can't tell (the reconciler then leaves the field alone)."""
-    if not tz:
-        return ""
-    if tz in _TZ_ALIAS:
-        return _TZ_ALIAS[tz]
-    if tz in _FIXED_OFFSET_TZ:
-        return _MERIDIAN_COUNTRY_TZ.get(country, "")
-    # Other fixed-offset / abbreviation zones are just as wrong: "CET" has
-    # no city rules, and "Etc/GMT-7" (= UTC+7, POSIX sign!) came back for
-    # Mexico City. Fall back to the country's zone, else leave it empty.
-    if tz.startswith("Etc/") or tz in _ABBREV_TZ:
-        return _COUNTRY_TZ_FALLBACK.get(country, "")
-    return tz
-
-
-_ABBREV_TZ = {"CET", "MET", "EET", "WET", "EST", "MST", "HST",
-              "EST5EDT", "CST6CDT", "MST7MDT", "PST8PDT"}
-
-# Single-zone countries (plus MX's main zone) for the fallback above.
-# Multi-zone countries are deliberately missing → '' → reported.
-_COUNTRY_TZ_FALLBACK = {
-    **_MERIDIAN_COUNTRY_TZ,
-    "DE": "Europe/Berlin", "AT": "Europe/Vienna", "CH": "Europe/Zurich",
-    "FR": "Europe/Paris", "IT": "Europe/Rome", "ES": "Europe/Madrid",
-    "NL": "Europe/Amsterdam", "BE": "Europe/Brussels", "PL": "Europe/Warsaw",
-    "CZ": "Europe/Prague", "HU": "Europe/Budapest", "GR": "Europe/Athens",
-    "SE": "Europe/Stockholm", "NO": "Europe/Oslo", "DK": "Europe/Copenhagen",
-    "FI": "Europe/Helsinki", "HK": "Asia/Hong_Kong", "SG": "Asia/Singapore",
-    "MY": "Asia/Kuala_Lumpur", "TH": "Asia/Bangkok", "PH": "Asia/Manila",
-    "JP": "Asia/Tokyo", "KR": "Asia/Seoul", "TW": "Asia/Taipei",
-    "IN": "Asia/Kolkata", "AE": "Asia/Dubai", "SA": "Asia/Riyadh",
-    "IL": "Asia/Jerusalem", "ZA": "Africa/Johannesburg", "NZ": "Pacific/Auckland",
-    "MX": "America/Mexico_City",
-}
-
-
 CATEGORY_MAP = {
     "dekafit": ["deka-fit-singles", "deka-fit-pairs"],
     "dekafitultra": [],
@@ -165,8 +93,6 @@ def _normalise(race: dict) -> SourceRecord | None:
 
     country = COUNTRY_TO_ISO.get((venue.get("country") or "").strip(), "")
     city = (venue.get("city") or "").strip()
-    timezone = _canonical_tz((sub_events[0].get("timezone") or "").strip(),
-                             country)
 
     start = _parse_date(race.get("start_date"))
     end = _parse_date(race.get("end_date")) or start
@@ -199,12 +125,6 @@ def _normalise(race: dict) -> SourceRecord | None:
     except (TypeError, ValueError):
         lat = lon = None
 
-    # The API tags Canary Islands races with Europe/Madrid — one hour off
-    # (Tenerife 2027-11). Islands are clearly separated by coordinates.
-    if country == "ES" and lat is not None and lon is not None \
-            and lat < 30 and lon < -13:
-        timezone = "Atlantic/Canary"
-
     return SourceRecord(
         source_id=str(race.get("id") or ""),
         format=FORMAT_ID,
@@ -214,7 +134,6 @@ def _normalise(race: dict) -> SourceRecord | None:
         city=city,
         country=country,
         venue=(venue.get("name") or "").strip() or None,
-        timezone=timezone,
         lat=lat,
         lon=lon,
         url=url,

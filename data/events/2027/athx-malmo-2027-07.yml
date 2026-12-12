@@ -7,7 +7,6 @@ location:
   city: Malmö
   country: "SE"
   venue: Exhibition Hall at Malmömässan
-  timezone: Europe/Stockholm
 url: "https://athxgames.com/events/01m4r73y2nbndczzrhkh09xccc"
 status: confirmed
 source: scraped

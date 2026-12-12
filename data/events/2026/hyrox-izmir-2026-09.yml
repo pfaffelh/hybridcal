@@ -6,7 +6,6 @@ date_end: 2026-09-19
 location:
   city: Izmir
   country: "TR"
-  timezone: Europe/Istanbul
   lat: 38.4192537
   lon: 27.128469
 url: "https://hyrox.com/event/hyrox-izmir/"

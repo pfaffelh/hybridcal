@@ -121,7 +121,6 @@ def normalise(race: dict) -> dict | None:
     country_raw = (venue.get("country") or "").strip()
     country = COUNTRY_TO_ISO.get(country_raw, "")
     city = (venue.get("city") or "").strip()
-    timezone = (sub_events[0].get("timezone") or "").strip()
 
     start = race.get("start_date") or ""
     end = race.get("end_date") or start
@@ -169,7 +168,6 @@ def normalise(race: dict) -> dict | None:
         "country_raw": country_raw,
         "country": country,
         "venue": (venue.get("name") or "").strip(),
-        "timezone": timezone,
         "lat": float(venue["latitude"]) if venue.get("latitude") else None,
         "lon": float(venue["longitude"]) if venue.get("longitude") else None,
         "url": url,
@@ -217,7 +215,6 @@ def write_candidates(records: list[dict]) -> None:
         lines.append(f"  country: {country_field}")
         if r["venue"]:
             lines.append(f"  venue: {yaml_quote(r['venue'])}")
-        lines.append(f"  timezone: {r['timezone']}")
         if r["lat"] is not None:
             lines.append(f"  lat: {r['lat']}")
             lines.append(f"  lon: {r['lon']}")
@@ -280,7 +277,6 @@ def write_event_yaml(c: dict) -> Path:
     ]
     if c.get("venue"):
         lines.append(f"  venue: {yaml_quote(c['venue'])}")
-    lines.append(f"  timezone: {c['timezone']}")
     if c.get("lat"):
         lines.append(f"  lat: {c['lat']}")
         lines.append(f"  lon: {c['lon']}")

@@ -6,7 +6,6 @@ date_end: 2026-08-23
 location:
   city: "Perth"
   country: AU
-  timezone: Australia/Perth
   lat: -31.955897
   lon: 115.860578
 url: https://hyrox.com/event/hyrox-perth/

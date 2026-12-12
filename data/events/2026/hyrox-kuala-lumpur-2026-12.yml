@@ -6,7 +6,6 @@ date_end: 2026-12-13
 location:
   city: Kuala Lumpur
   country: "MY"
-  timezone: Asia/Kuala_Lumpur
   lat: 3.1516964
   lon: 101.6942371
 url: "https://hyrox.com/event/hyrox-kuala-lumpur/"

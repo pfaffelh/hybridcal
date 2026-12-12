@@ -7,7 +7,6 @@ location:
   venue: Emirates Club Stadium
   city: Ras Al Khaimah
   country: AE
-  timezone: Asia/Dubai
 url: https://apexgames.fit/events/
 status: tentative
 source: scraped

@@ -6,7 +6,6 @@ date_end: 2026-11-01
 location:
   city: "Hamburg"
   country: DE
-  timezone: Europe/Berlin
   lat: 53.550172
   lon: 10.001316
 url: https://hyrox.com/event/intersport-hyrox-hamburg/

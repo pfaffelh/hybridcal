@@ -6,7 +6,6 @@ date_end: null
 location:
   city: TBA
   country: AE
-  timezone: Asia/Dubai
 url: https://apexgames.fit/events/
 status: tentative
 source: scraped

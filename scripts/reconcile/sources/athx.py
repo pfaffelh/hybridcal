@@ -27,62 +27,6 @@ CITY_ALIAS = {
     "kobenhavn":   "Copenhagen",
 }
 
-# Country → IANA timezone for new-event YAMLs. Only countries ATHX
-# currently visits are listed.
-COUNTRY_TZ = {
-    "AT": "Europe/Vienna",
-    "BE": "Europe/Brussels",
-    "CH": "Europe/Zurich",
-    "DE": "Europe/Berlin",
-    "DK": "Europe/Copenhagen",
-    "ES": "Europe/Madrid",
-    "FR": "Europe/Paris",
-    "GB": "Europe/London",
-    "IE": "Europe/Dublin",
-    "IT": "Europe/Rome",
-    "NL": "Europe/Amsterdam",
-    "PL": "Europe/Warsaw",
-    "PT": "Europe/Lisbon",
-    "SE": "Europe/Stockholm",
-    "NO": "Europe/Oslo",
-    "FI": "Europe/Helsinki",
-    "CZ": "Europe/Prague",
-    "AE": "Asia/Dubai",
-}
-
-# Multi-zone countries: resolve per city (slugified). Unknown city → no tz →
-# the event is reported in the PR body instead of written with a wrong zone.
-CITY_TZ = {
-    "US": {
-        "new-york": "America/New_York", "miami": "America/New_York",
-        "boston": "America/New_York", "atlanta": "America/New_York",
-        "orlando": "America/New_York", "philadelphia": "America/New_York",
-        "washington": "America/New_York", "charlotte": "America/New_York",
-        "tampa": "America/New_York",
-        "houston": "America/Chicago", "dallas": "America/Chicago",
-        "austin": "America/Chicago", "chicago": "America/Chicago",
-        "nashville": "America/Chicago", "san-antonio": "America/Chicago",
-        "denver": "America/Denver", "salt-lake-city": "America/Denver",
-        "phoenix": "America/Phoenix",
-        "los-angeles": "America/Los_Angeles", "san-diego": "America/Los_Angeles",
-        "las-vegas": "America/Los_Angeles", "san-francisco": "America/Los_Angeles",
-        "seattle": "America/Los_Angeles", "portland": "America/Los_Angeles",
-    },
-    "MX": {
-        "mexico-city": "America/Mexico_City",
-        "ciudad-de-mexico": "America/Mexico_City",
-        "guadalajara": "America/Mexico_City", "monterrey": "America/Monterrey",
-        "cancun": "America/Cancun", "tijuana": "America/Tijuana",
-    },
-}
-
-
-def _timezone(country: str, city: str) -> str:
-    if country in CITY_TZ:
-        return CITY_TZ[country].get(slugify(city), "")
-    return COUNTRY_TZ.get(country, "")
-
-
 def _http_get(url: str) -> str:
     req = urllib.request.Request(url, headers={"User-Agent": UA, "Accept": "text/html"})
     with urllib.request.urlopen(req, timeout=30) as r:
@@ -151,7 +95,6 @@ def fetch() -> list[SourceRecord]:
             city=city,
             country=country,
             venue=(venue.get("name") or "").strip() or None,
-            timezone=_timezone(country, city),
             lat=lat,
             lon=lon,
             url=f"https://athxgames.com/events/{eid}",

@@ -7,7 +7,6 @@ location:
   city: Guadalajara
   country: "MX"
   venue: Expo Guadalajara
-  timezone: America/Mexico_City
   lat: 20.6529143
   lon: -103.39176419
 url: "https://tickets-mxdk.spartan.com/event/25"

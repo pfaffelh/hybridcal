@@ -6,7 +6,6 @@ date_end: 2026-09-06
 location:
   city: "Acapulco"
   country: MX
-  timezone: America/Mexico_City
   lat: 16.868050
   lon: -99.894018
 url: https://hyrox.com/event/hyrox-acapulco/

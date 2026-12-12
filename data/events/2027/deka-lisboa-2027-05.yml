@@ -7,7 +7,6 @@ location:
   city: Lisboa
   country: "PT"
   venue: Pala do Pavilhão de Portugal (Parque das Nações)
-  timezone: Europe/Lisbon
   lat: 38.7659027
   lon: -9.09600838
 url: "https://tickets-esdk.spartan.com/event/201"

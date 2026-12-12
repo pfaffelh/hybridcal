@@ -6,7 +6,6 @@ date_end: 2026-09-06
 location:
   city: Athens
   country: "GR"
-  timezone: Europe/Athens
   lat: 37.9755648
   lon: 23.7348324
 url: "https://hyrox.com/event/hyrox-athens/"

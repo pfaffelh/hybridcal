@@ -204,7 +204,6 @@ def fetch() -> list[SourceRecord]:
             city=city,
             country=country,
             venue=venue_name,
-            timezone="Europe/London",  # Wild Hybrid is UK-only
             lat=lat,
             lon=lon,
             url=url,

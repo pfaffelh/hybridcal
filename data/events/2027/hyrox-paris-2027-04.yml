@@ -6,7 +6,6 @@ date_end: 2027-04-12
 location:
   city: Paris
   country: "FR"
-  timezone: Europe/Paris
   lat: 48.8666865
   lon: 2.3138943
 url: "https://hyrox.com/event/hyrox-paris-grand-palais-s26-27/"

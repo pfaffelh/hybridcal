@@ -4,7 +4,7 @@ For each registered source plugin:
   1. Fetch normalised SourceRecord list.
   2. Index existing LOCAL events by source_id.
   3. For records matching an existing future event → diff selected fields
-     (dates, URL, location coords/venue/timezone) and update the YAML.
+     (dates, URL, location coords/venue) and update the YAML.
   4. For source IDs not in our data → write a new event YAML.
   5. For future events whose source_id is no longer in the source's set →
      list them under "verschwunden" in the PR body (no auto-delete).
@@ -22,6 +22,7 @@ import re
 import sys
 from collections import defaultdict
 from datetime import date
+from functools import lru_cache
 from pathlib import Path
 
 from . import (
@@ -43,7 +44,23 @@ PLUGINS = {
 
 # Fields the reconciler updates automatically. Order = display order.
 TOP_FIELDS = ["date_start", "date_end", "url"]
-LOC_FIELDS = ["city", "country", "venue", "timezone", "lat", "lon"]
+LOC_FIELDS = ["city", "country", "venue", "lat", "lon"]
+
+
+@lru_cache(maxsize=1)
+def _iso_countries() -> frozenset[str]:
+    """ISO-3166 alpha-2 codes from the iso3166.tab that ships with tzdata."""
+    try:
+        from importlib.resources import files
+        txt = (files("tzdata") / "zoneinfo" / "iso3166.tab").read_text(encoding="utf-8")
+    except (ModuleNotFoundError, FileNotFoundError):
+        txt = Path("/usr/share/zoneinfo/iso3166.tab").read_text(encoding="utf-8")
+    return frozenset(line.split("\t")[0] for line in txt.splitlines()
+                     if line and not line.startswith("#"))
+
+
+def _is_iso_country(cc: str) -> bool:
+    return bool(cc) and cc in _iso_countries()
 
 
 def _coord_close(a, b) -> bool:
@@ -63,7 +80,7 @@ def _diff_fields(local: LocalEvent, rec: SourceRecord) -> list[FieldChange]:
       - date_start / date_end / url → always sync from source (these are
         canonical truth; the source is the only place these can change).
       - location.* → fill only if our value is missing. Coordinates,
-        timezones, city spellings (Málaga, Stoke-on-Trent) and venue
+        city spellings (Málaga, Stoke-on-Trent) and venue
         strings are hand-curated and must not be auto-overwritten."""
     changes: list[FieldChange] = []
     if rec.date_start and rec.date_start != local.date_start:
@@ -174,12 +191,13 @@ def reconcile_format(fmt: str, dry_run: bool = False) -> ReconcileResult:
                 and le.date_start <= rec.date_start <= le.date_end
                 for le in future):
             continue
-        # timezone is a required Event field — never write a YAML that
-        # breaks the build (ATHX Malmö/Poznań, 2026-10).
-        if not rec.timezone:
+        # country must be ISO-3166 alpha-2, otherwise the YAML breaks the
+        # build. Deadly Dozen passes unknown raw codes (GER, UK, ...) through
+        # unchanged — those land here instead of in a broken YAML.
+        if not _is_iso_country(rec.country):
             result.ambiguous.append(
-                f"neues Event ohne Zeitzone übersprungen: {rec.name or rec.suggested_slug} "
-                f"({rec.city}, {rec.country}, {rec.date_start}) → Zeitzonen-Mapping "
+                f"neues Event ohne gültiges Land übersprungen: {rec.name or rec.suggested_slug} "
+                f"({rec.city}, Land '{rec.country}', {rec.date_start}) → Länder-Mapping "
                 f"im {rec.format}-Plugin ergänzen")
             continue
         year_dir = EVENTS_DIR / str(rec.date_start.year)
@@ -261,7 +279,7 @@ def render_pr_body(results: list[ReconcileResult], url_results) -> str:
         if r.filtered_non_main_brand:
             if r.fmt == "hyrox":
                 detail = ("Events ohne Datum oder ohne bestimmbares "
-                          "Land/Zeitzone — siehe Hinweise oben, manuell "
+                          "Land — siehe Hinweise oben, manuell "
                           "ergänzen")
             elif r.fmt == "deadly-dozen":
                 detail = ("Affiliate-Gym-Records: Deadly Barbell / "

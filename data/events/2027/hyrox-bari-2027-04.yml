@@ -6,7 +6,6 @@ date_end: 2027-04-04
 location:
   city: Bari
   country: "IT"
-  timezone: Europe/Rome
   lat: 41.1257843
   lon: 16.8620293
 url: "https://hyrox.com/event/hyrox-bari/"

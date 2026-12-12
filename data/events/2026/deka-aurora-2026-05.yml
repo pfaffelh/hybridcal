@@ -7,7 +7,6 @@ location:
   city: Aurora
   country: "US"
   venue: Gaylord Rockies Resort & Convention Center
-  timezone: America/Denver
   lat: 39.8166106
   lon: -104.7559471
 url: "https://tickets-usdk.spartan.com/event/1993"

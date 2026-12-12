@@ -34,12 +34,7 @@ UA = ("Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 "
       "(KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36")
 
 # Bisher nur Schweden; Nachbarländer vorsorglich, falls die Serie wächst.
-COUNTRY_TZ = {
-    "SE": "Europe/Stockholm",
-    "NO": "Europe/Oslo",
-    "DK": "Europe/Copenhagen",
-    "FI": "Europe/Helsinki",
-}
+COUNTRIES = ("SE", "NO", "DK", "FI")
 
 DEFAULT_CATEGORIES = [
     "singles-open-men", "singles-open-women", "singles-pro-men", "singles-pro-women",
@@ -71,7 +66,7 @@ def _text(fragment: str) -> str:
 
 
 def _geocode(query: str) -> tuple[str, float, float] | None:
-    """Nominatim → (ISO-Land, lat, lon), auf COUNTRY_TZ beschränkt.
+    """Nominatim → (ISO-Land, lat, lon), auf COUNTRIES beschränkt.
     Ein transienter Fehler wird NICHT als 'gibt es nicht' gecacht."""
     if not query:
         return None
@@ -79,7 +74,7 @@ def _geocode(query: str) -> tuple[str, float, float] | None:
         return _geo_cache[query]
     params = urllib.parse.urlencode({
         "q": query, "format": "json", "addressdetails": "1", "limit": "1",
-        "countrycodes": ",".join(c.lower() for c in COUNTRY_TZ),
+        "countrycodes": ",".join(c.lower() for c in COUNTRIES),
     })
     req = urllib.request.Request(f"{_GEO_URL}?{params}",
                                  headers={"User-Agent": _GEO_UA})
@@ -175,7 +170,6 @@ def _record(card: dict) -> SourceRecord:
         city=city,
         country=country,
         venue=venue,
-        timezone=COUNTRY_TZ.get(country, ""),
         lat=lat,
         lon=lon,
         url=card["url"],

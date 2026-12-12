@@ -6,7 +6,6 @@ date_end: 2027-05-30
 location:
   city: Rimini
   country: "IT"
-  timezone: Europe/Rome
   lat: 43.9465433
   lon: 12.630749
 url: "https://hyrox.com/event/cisalfa-hyrox-rimini/"

@@ -6,7 +6,6 @@ date_end: 2026-02-08
 location:
   city: "Vienna"
   country: AT
-  timezone: Europe/Vienna
   lat: 48.208354
   lon: 16.372504
 url: https://hyrox.com/find-my-race/

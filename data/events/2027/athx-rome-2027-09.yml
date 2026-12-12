@@ -7,7 +7,6 @@ location:
   city: Rome
   country: "IT"
   venue: Fiera di Roma
-  timezone: Europe/Rome
 url: "https://athxgames.com/events/01m4r799gbhp53p6zjz8sayapk"
 status: confirmed
 source: scraped

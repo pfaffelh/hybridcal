@@ -6,7 +6,6 @@ date_end: 2026-12-13
 location:
   city: "Frankfurt"
   country: DE
-  timezone: Europe/Berlin
   lat: 50.110644
   lon: 8.682092
 url: https://hyrox.com/event/fitness-first-hyrox-frankfurt/

@@ -7,7 +7,6 @@ location:
   city: "Blanchardstown"
   country: "IE"
   venue: Sport Ireland National Indoor Arena
-  timezone: Europe/Dublin
   lat: 53.39827683
   lon: -6.35977298
 url: "https://tickets-iedk.spartan.com/event/3"

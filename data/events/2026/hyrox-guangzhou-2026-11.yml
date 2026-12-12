@@ -6,7 +6,6 @@ date_end: 2026-11-22
 location:
   city: "Guangzhou"
   country: CN
-  timezone: Asia/Shanghai
   lat: 23.128845
   lon: 113.259006
 url: https://hyrox.com/event/hyrox-guangzhou/

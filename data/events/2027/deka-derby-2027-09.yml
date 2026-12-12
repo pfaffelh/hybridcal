@@ -7,7 +7,6 @@ location:
   city: Derby
   country: "GB"
   venue: Derby Arena
-  timezone: Europe/London
   lat: 52.9127
   lon: -1.4464
 url: "https://tickets-gbdk.spartan.com/event/247"

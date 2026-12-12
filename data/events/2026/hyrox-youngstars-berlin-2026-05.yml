@@ -6,7 +6,6 @@ date_end: 2026-05-31
 location:
   city: Berlin
   country: DE
-  timezone: Europe/Berlin
   lat: 52.517389
   lon: 13.395131
 url: https://hyrox.com/event/hyrox-youngstars-berlin/

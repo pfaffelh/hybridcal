@@ -6,7 +6,6 @@ date_end: 2027-03-07
 location:
   city: Mechelen
   country: "BE"
-  timezone: Europe/Brussels
   lat: 51.0277835
   lon: 4.4998513
 url: "https://hyrox.com/event/hyrox-mechelen/"

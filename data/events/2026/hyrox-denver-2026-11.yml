@@ -6,7 +6,6 @@ date_end: 2026-11-15
 location:
   city: "Denver"
   country: US
-  timezone: America/Denver
   lat: 39.739236
   lon: -104.984862
 url: https://hyrox.com/event/hyrox-denver/

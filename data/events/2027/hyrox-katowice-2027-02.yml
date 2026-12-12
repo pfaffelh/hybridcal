@@ -6,7 +6,6 @@ date_end: 2027-02-21
 location:
   city: Katowice
   country: "PL"
-  timezone: Europe/Warsaw
   lat: 50.2137315
   lon: 19.0058848
 url: "https://hyrox.com/event/hyrox-katowice/"

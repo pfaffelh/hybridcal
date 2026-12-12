@@ -6,7 +6,6 @@ date_end: 2027-01-31
 location:
   city: Manchester
   country: "GB"
-  timezone: Europe/London
   lat: 53.4763781
   lon: -2.2471148
 url: "https://hyrox.com/event/hyrox-manchester/"

@@ -5,7 +5,6 @@ format: hyrox
 location:
   city: Abu Dhabi
   country: AE
-  timezone: Asia/Dubai
   lat: 24.453835
   lon: 54.377401
 url: https://hyrox.com/event/hyrox-abu-dhabi/

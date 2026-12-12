@@ -7,7 +7,6 @@ location:
   city: Denver
   country: "US"
   venue: TBD
-  timezone: America/Denver
   lat: 39.781566
   lon: -104.9727022
 url: "https://tickets-usdk.spartan.com/event/2029"

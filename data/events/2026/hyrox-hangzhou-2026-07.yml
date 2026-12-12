@@ -6,7 +6,6 @@ date_end: 2026-07-05
 location:
   city: "Hangzhou"
   country: CN
-  timezone: Asia/Shanghai
   lat: 30.248963
   lon: 120.205234
 url: https://hyrox.com/event/hyrox-hangzhou/

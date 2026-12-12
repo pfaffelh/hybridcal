@@ -7,7 +7,6 @@ location:
   city: Torremolinos
   country: "ES"
   venue: Campo de Fútbol Ciudad de Torremolinos
-  timezone: Europe/Madrid
   lat: 36.622787
   lon: -4.51254699
 url: "https://tickets-esdk.spartan.com/event/191"

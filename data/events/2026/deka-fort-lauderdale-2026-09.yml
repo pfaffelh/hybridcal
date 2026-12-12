@@ -7,7 +7,6 @@ location:
   city: Fort Lauderdale
   country: "US"
   venue: Broward County Convention Center
-  timezone: America/New_York
   lat: 26.10423155
   lon: -80.14810082
 url: "https://tickets-usdk.spartan.com/event/2011"

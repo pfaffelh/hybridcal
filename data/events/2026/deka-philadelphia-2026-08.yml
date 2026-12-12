@@ -7,7 +7,6 @@ location:
   city: Philadelphia
   country: "US"
   venue: Pennsylvania Convention Center
-  timezone: America/New_York
   lat: 39.9553197
   lon: -75.1600104
 url: "https://tickets-usdk.spartan.com/event/2003"

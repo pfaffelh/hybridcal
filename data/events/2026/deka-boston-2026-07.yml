@@ -7,7 +7,6 @@ location:
   city: Boston
   country: "US"
   venue: Thomas Michael Menino Convention & Exhibition Center
-  timezone: America/New_York
   lat: 42.3450538
   lon: -71.0497732
 url: "https://tickets-usdk.spartan.com/event/1996"

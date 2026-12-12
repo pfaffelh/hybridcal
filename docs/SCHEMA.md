@@ -35,7 +35,6 @@ date_end: 2026-11-15
 location:
   city: München
   country: DE
-  timezone: Europe/Berlin
 url: https://hyrox.com/events/munich
 ```
 
@@ -53,7 +52,6 @@ location:
   city: München
   country: DE
   venue: Olympiahalle
-  timezone: Europe/Berlin
   lat: 48.1755
   lon: 11.5518
 
@@ -92,7 +90,6 @@ notes: Datum laut Newsletter vom 12.08.2026, vor Saison nochmal verifizieren.
 | `location.city` | ✅ | string | |
 | `location.country` | ✅ | string | ISO 3166-1 alpha-2, uppercase (DE, AT, CH, GB, US, ...). |
 | `location.venue` | ⚪ | string | Specific venue name. Omit if unknown. |
-| `location.timezone` | ✅ | string | IANA timezone identifier (`Europe/Berlin`, `America/New_York`). DST-safe. |
 | `location.lat` | ⚪ | float | Latitude. Will be auto-geocoded if missing. |
 | `location.lon` | ⚪ | float | Longitude. Auto-geocoded if missing. |
 | `url` | ✅ | string | Official event page. |
@@ -119,20 +116,16 @@ schedule:
 |---|---|---|---|
 | `category` | ✅ | string | Must reference a valid category for this event's format. |
 | `day` | ✅ | date | Must fall within `date_start`..`date_end`. |
-| `start_time` | ✅ | string | Format `"HH:MM"` in 24-hour notation. Local to `location.timezone`. Quote in YAML to avoid number parsing. |
+| `start_time` | ✅ | string | Format `"HH:MM"` in 24-hour notation. Local wall-clock time at the venue. Quote in YAML to avoid number parsing. |
 
-## Timezone handling
+## No timezones
 
-Times are stored **local to the event's timezone**, never in UTC.
-
-```yaml
-location:
-  timezone: Europe/Berlin   # IANA, validates against tzdata at build time
-schedule:
-  - start_time: "10:00"     # 10:00 in Europe/Berlin — DST-aware
-```
-
-Why: An event happens at the time the organizer announces it. "10:00 Munich time" stays 10:00 regardless of DST. Storing UTC would force you to update the field at every DST transition. The frontend handles user-timezone conversion.
+Events carry **no timezone**. Dates are the event's local calendar days,
+and `schedule[].start_time` is the local wall-clock time the organizer
+announces ("10:00" at the venue). Nothing converts between zones: the site
+shows dates and times as-is, and the ICS feed exports all-day events
+(`DTSTART;VALUE=DATE`), which every calendar app shows on the right days
+regardless of the subscriber's zone.
 
 ## Cross-references
 
@@ -141,7 +134,6 @@ The validator checks these on every PR:
 - `event.format` must exist as a key in `formats.yml`
 - Every entry in `event.categories` must exist as a category ID under `categories.yml[event.format]`
 - Every `schedule[].category` must also match a valid category
-- `location.timezone` must be a valid IANA identifier
 - `date_end >= date_start`
 
 A failed cross-reference fails CI (`scripts/validate.py`), and the PR can't merge until fixed.

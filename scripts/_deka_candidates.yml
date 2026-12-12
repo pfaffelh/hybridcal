@@ -10,7 +10,6 @@
   city: Turin
   country: IT
   venue: TANA DEI LUPI
-  timezone: Europe/Rome
   lat: 45.0484
   lon: 7.48949
   url: "https://www.spartan.com/en/race/detail/10775/overview"
@@ -28,7 +27,6 @@
   city: Aurora
   country: US
   venue: Gaylord Rockies Resort & Convention Center
-  timezone: America/Denver
   lat: 39.8166106
   lon: -104.7559471
   url: "https://tickets-usdk.spartan.com/event/1993"
@@ -46,7 +44,6 @@
   city: Lisboa
   country: PT
   venue: Pala do Pavilhão de Portugal (Parque das Nações)
-  timezone: Europe/Lisbon
   lat: 38.7659027
   lon: -9.09600838
   url: "https://tickets-esdk.spartan.com/event/183"
@@ -65,7 +62,6 @@
   city: Vigo
   country: ES
   venue: Instituto Ferial de Vigo (IFEVI)
-  timezone: Europe/Madrid
   lat: 42.2233373
   lon: -8.64198912
   url: "https://tickets-esdk.spartan.com/event/179"
@@ -83,7 +79,6 @@
   city: Chicago
   country: US
   venue: Navy Pier
-  timezone: America/Chicago
   lat: 41.8916446
   lon: -87.610015
   url: "https://tickets-usdk.spartan.com/event/1999"
@@ -101,7 +96,6 @@
   city: Madrid
   country: ES
   venue: Madrid Arena
-  timezone: Europe/Madrid
   lat: 40.4130096
   lon: -3.74078466
   url: "https://tickets-esdk.spartan.com/event/145"
@@ -121,7 +115,6 @@
   city: ""
   country: GB
   venue: Manchester Convention Centre Complex
-  timezone: Europe/London
   lat: 53.4766641
   lon: -2.2489216
   url: "https://tickets-gbdk.spartan.com/event/229"
@@ -139,7 +132,6 @@
   city: Boston
   country: US
   venue: Thomas Michael Menino Convention & Exhibition Center
-  timezone: America/New_York
   lat: 42.3450538
   lon: -71.0497732
   url: "https://tickets-usdk.spartan.com/event/1996"
@@ -157,7 +149,6 @@
   city: Weddington
   country: US
   venue: CrossFit Weddington
-  timezone: US/Eastern
   lat: 35.001724
   lon: -80.712192
   url: "https://tickets-usda.spartan.com/event/1765"
@@ -174,7 +165,6 @@
   city: Kialla
   country: AU
   venue: MOVE Shepparton
-  timezone: Australia/Melbourne
   lat: -36.4367705
   lon: 145.3858935
   url: "https://tickets-audk.spartan.com/event/2026-shepparton-deka-trifecta-weekend-pass"
@@ -194,7 +184,6 @@
   city: Philadelphia
   country: US
   venue: Pennsylvania Convention Center
-  timezone: America/New_York
   lat: 39.9553197
   lon: -75.1600104
   url: "https://tickets-usdk.spartan.com/event/2003"
@@ -212,7 +201,6 @@
   city: Raleigh
   country: US
   venue: Raleigh Convention Center
-  timezone: America/New_York
   lat: 35.7738033
   lon: -78.6436776
   url: "https://tickets-usdk.spartan.com/event/2005"
@@ -230,7 +218,6 @@
   city: Derby
   country: GB
   venue: Derby Arena - DEKA YOUTH
-  timezone: Europe/London
   lat: 52.8216
   lon: -1.3546
   url: "https://tickets-gbdk.spartan.com/event/east-midlands-deka-mile-youth-friday-11-september-2026"
@@ -247,7 +234,6 @@
   city: Derby
   country: GB
   venue: Derby Arena
-  timezone: Europe/London
   lat: 52.9127
   lon: -1.4464
   url: "https://tickets-gbdk.spartan.com/event/231"
@@ -265,7 +251,6 @@
   city: Fort Lauderdale
   country: US
   venue: Broward County Convention Center
-  timezone: America/New_York
   lat: 26.10423155
   lon: -80.14810082
   url: "https://tickets-usdk.spartan.com/event/2011"
@@ -283,7 +268,6 @@
   city: Barcelona
   country: ES
   venue: Complejo Deportivo Municipal Mar Bella
-  timezone: Europe/Madrid
   lat: 41.4000657
   lon: 2.20920731
   url: "https://tickets-esdk.spartan.com/event/150"
@@ -300,7 +284,6 @@
   date_end: 2026-09-27
   city: NYC
   country: US
-  timezone: America/New_York
   lat: 40.6971934
   lon: -74.3091584
   url: "https://tickets-usdk.spartan.com/event/2008"
@@ -318,7 +301,6 @@
   city: Turin
   country: IT
   venue: TANA DEI LUPI
-  timezone: Europe/Rome
   lat: 45.0484
   lon: 7.48949
   url: "https://tickets-euda.spartan.com/event/111"
@@ -336,7 +318,6 @@
   city: Guadalajara
   country: ES
   venue: Palacio Multiusos de Guadalajara
-  timezone: Europe/Madrid
   lat: 40.6385122
   lon: -3.16819451
   url: "https://tickets-esdk.spartan.com/event/155"
@@ -355,7 +336,6 @@
   city: Pathum Wan
   country: TH
   venue: Siam Paragon
-  timezone: Asia/Bangkok
   lat: 13.747
   lon: 100.535
   url: "https://tickets-thdk.spartan.com/event/2"
@@ -373,7 +353,6 @@
   city: Alicante
   country: ES
   venue: Muelle Live
-  timezone: Europe/Madrid
   lat: 38.3386325
   lon: -0.48249352
   url: "https://tickets-esdk.spartan.com/event/176"
@@ -391,7 +370,6 @@
   city: Tenerife
   country: ES
   venue: DEKA Tenerife
-  timezone: Europe/Madrid
   lat: 28.293602
   lon: -16.85299881
   url: "https://tickets-esdk.spartan.com/event/168"
@@ -411,7 +389,6 @@
   city: Farnborough
   country: GB
   venue: The Farnborough International Exhibition & Conference Centre
-  timezone: GMT
   lat: 51.2731
   lon: -0.7725
   url: "https://tickets-gbdk.spartan.com/event/234"
@@ -431,7 +408,6 @@
   city: Torremolinos
   country: ES
   venue: Campo de Fútbol Ciudad de Torremolinos
-  timezone: Europe/Madrid
   lat: 36.622787
   lon: -4.51254699
   url: "https://tickets-esdk.spartan.com/event/191"
@@ -449,7 +425,6 @@
   city: Barcelona
   country: ES
   venue: Complejo Deportivo Municipal Mar Bella
-  timezone: Europe/Madrid
   lat: 41.4000657
   lon: 2.20920731
   url: "https://tickets-esdk.spartan.com/event/198"

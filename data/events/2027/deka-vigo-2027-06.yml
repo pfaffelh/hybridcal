@@ -7,7 +7,6 @@ location:
   city: Vigo
   country: "ES"
   venue: Instituto Ferial de Vigo (IFEVI)
-  timezone: Europe/Madrid
   lat: 42.2233373
   lon: -8.64198912
 url: "https://tickets-esdk.spartan.com/event/214"

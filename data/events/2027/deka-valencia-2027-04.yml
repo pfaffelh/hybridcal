@@ -7,7 +7,6 @@ location:
   city: Valencia
   country: "ES"
   venue: Tinglado nº2 (La Marina de Valencia)
-  timezone: Europe/Madrid
   lat: 39.4606444
   lon: -0.33137441
 url: "https://tickets-esdk.spartan.com/event/227"

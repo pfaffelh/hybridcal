@@ -6,7 +6,6 @@ date_end: 2026-12-20
 location:
   city: "Paris"
   country: FR
-  timezone: Europe/Paris
   lat: 48.853495
   lon: 2.348391
 url: https://hyrox.com/event/hyrox-paris-s26-27/

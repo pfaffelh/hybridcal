@@ -6,7 +6,7 @@ fair-use policy: max 1 request/second, custom User-Agent required.
 
 Results are cached to data/geocode_cache.yml so subsequent runs only
 query for new locations. Coordinates are written directly back into
-the event YAML files, after the timezone line. Existing lat/lon is
+the event YAML files, after the location.country line. Existing lat/lon is
 preserved.
 
 Run:
@@ -59,19 +59,19 @@ def has_coords(yaml_text: str) -> bool:
 
 
 def inject_coords(yaml_text: str, lat: float, lon: float) -> str:
-    """Insert lat/lon lines after the location.timezone line, preserving format."""
+    """Insert lat/lon lines after the location.country line, preserving format."""
     lines = yaml_text.splitlines(keepends=True)
     out: list[str] = []
     inserted = False
     for line in lines:
         out.append(line)
-        if not inserted and re.match(r"^\s+timezone:", line):
+        if not inserted and re.match(r"^\s+country:", line):
             indent = re.match(r"^(\s+)", line).group(1)
             out.append(f"{indent}lat: {lat:.6f}\n")
             out.append(f"{indent}lon: {lon:.6f}\n")
             inserted = True
     if not inserted:
-        raise ValueError("No timezone line found; cannot determine indent for coords")
+        raise ValueError("No location.country line found; cannot determine indent for coords")
     return "".join(out)
 
 

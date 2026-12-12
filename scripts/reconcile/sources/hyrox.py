@@ -75,88 +75,6 @@ _CONTINENT_BBOX = {
     "asia-pacific":  (-50.0, 60.0, 25.0, 180.0),
 }
 
-# ISO country → IANA timezone, for countries with a single zone.
-# timezone is a required field on our Location model, so an event whose
-# zone we can't determine is not auto-created (is_main_brand=False).
-_COUNTRY_TZ = {
-    "AE": "Asia/Dubai",
-    "AR": "America/Argentina/Buenos_Aires",
-    "AT": "Europe/Vienna",
-    "BE": "Europe/Brussels",
-    "CH": "Europe/Zurich",
-    "CN": "Asia/Shanghai",
-    "CZ": "Europe/Prague",
-    "DE": "Europe/Berlin",
-    "DK": "Europe/Copenhagen",
-    "EG": "Africa/Cairo",
-    "ES": "Europe/Madrid",
-    "FI": "Europe/Helsinki",
-    "FR": "Europe/Paris",
-    "GB": "Europe/London",
-    "GR": "Europe/Athens",
-    "HK": "Asia/Hong_Kong",
-    "HU": "Europe/Budapest",
-    "IE": "Europe/Dublin",
-    "IN": "Asia/Kolkata",
-    "IT": "Europe/Rome",
-    "JP": "Asia/Tokyo",
-    "KR": "Asia/Seoul",
-    "LV": "Europe/Riga",
-    "MY": "Asia/Kuala_Lumpur",
-    "NL": "Europe/Amsterdam",
-    "NO": "Europe/Oslo",
-    "NZ": "Pacific/Auckland",
-    "PL": "Europe/Warsaw",
-    "PT": "Europe/Lisbon",
-    "SE": "Europe/Stockholm",
-    "SG": "Asia/Singapore",
-    "TH": "Asia/Bangkok",
-    "TR": "Europe/Istanbul",
-    "TW": "Asia/Taipei",
-    "ZA": "Africa/Johannesburg",
-}
-
-# Countries spanning several zones need the city to pin the zone down.
-# Keyed by our canonical city spelling (see _extract_city).
-_CITY_TZ = {
-    # United States
-    "Atlanta": "America/New_York",
-    "Chicago": "America/Chicago",
-    "Dallas": "America/Chicago",
-    "Houston": "America/Chicago",
-    "Las Vegas": "America/Los_Angeles",
-    "Los Angeles": "America/Los_Angeles",
-    "Miami": "America/New_York",
-    "Miami Beach": "America/New_York",
-    "New York": "America/New_York",
-    "Phoenix": "America/Phoenix",
-    "Portland": "America/Los_Angeles",
-    "San Diego": "America/Los_Angeles",
-    "San Francisco": "America/Los_Angeles",
-    "Salt Lake City": "America/Denver",
-    "Seattle": "America/Los_Angeles",
-    "Washington D C": "America/New_York",
-    # Canada
-    "Ottawa": "America/Toronto",
-    "Toronto": "America/Toronto",
-    "Vancouver": "America/Vancouver",
-    # Mexico
-    "Cancun": "America/Cancun",
-    "Guadalajara": "America/Mexico_City",
-    "Monterrey": "America/Monterrey",
-    "Mexico City": "America/Mexico_City",
-    # Brazil
-    "Sao Paulo": "America/Sao_Paulo",
-    "Rio De Janeiro": "America/Sao_Paulo",
-    # Australia
-    "Brisbane": "Australia/Brisbane",
-    "Melbourne": "Australia/Melbourne",
-    "Perth": "Australia/Perth",
-    "Sydney": "Australia/Sydney",
-    # Spain — mainland is Europe/Madrid, the Canaries are not.
-    "Santa Cruz de Tenerife": "Atlantic/Canary",
-}
-
 # Trailing season/instance markers: -25-26, -s26-27, -2, -2026
 _SEASON_RE = re.compile(r"-(?:s?\d{2}-\d{2}|20\d{2}|\d+)$")
 
@@ -453,7 +371,7 @@ def fetch() -> list[SourceRecord]:
     that carries date/url (the only fields the reconciler syncs onto
     existing events) and spares us ~70 detail fetches plus geocodes per
     run. Unknown events get their event page read and geocoded so they
-    can be auto-created with country/timezone/coordinates.
+    can be auto-created with country/coordinates.
     """
     known = {le.source_id for le in load_local_events(FORMAT_ID) if le.source_id}
     today = date.today()
@@ -462,22 +380,17 @@ def fetch() -> list[SourceRecord]:
         if c["type_class"] != "type-adults":
             continue
 
-        country, lat, lon, tz, note = "", None, None, "", ""
+        country, lat, lon, note = "", None, None, ""
         is_new = c["post_id"] not in known
         # Only unknown, dated, future events are worth resolving: past and
         # date-TBA rows are never auto-created anyway (run.py), and known
         # ones have curated location fields we must not overwrite.
         if is_new and c["date_start"] and c["date_start"] >= today:
             country, lat, lon = _locate(c)
-            tz = _CITY_TZ.get(c["city"]) or _COUNTRY_TZ.get(country, "")
             if not country:
                 note = (f"`{c['title']}` ({c['date_start']}) nicht angelegt: "
                         f"Ort '{c['city']}' liess sich nicht geocoden — "
                         f"manuell pruefen: {c['event_url']}")
-            elif not tz:
-                note = (f"`{c['title']}` ({c['date_start']}) nicht angelegt: "
-                        f"keine Zeitzone fuer Land {country} hinterlegt — "
-                        f"_COUNTRY_TZ/_CITY_TZ in sources/hyrox.py ergaenzen")
         elif is_new and not c["date_start"]:
             note = (f"`{c['title']}` nicht angelegt: Quelle nennt noch kein "
                     f"Datum (TBA) — {c['event_url']}")
@@ -490,16 +403,14 @@ def fetch() -> list[SourceRecord]:
             date_end=c["date_end"],
             city=c["city"],
             country=country,
-            timezone=tz,
             lat=lat,
             lon=lon,
             url=c["event_url"],
             categories=DEFAULT_CATEGORIES.copy(),
             suggested_slug=f"hyrox-{slugify(c['city'])}-{c['date_start'].strftime('%Y-%m') if c['date_start'] else 'tba'}",
-            # timezone is required by our Location model and country must
-            # be ISO-2 — without both, creating a YAML would break the
-            # build, so leave it for a human.
-            is_main_brand=bool(country and tz and c["date_start"]),
+            # country must be ISO-2 — without it, creating a YAML would
+            # break the build, so leave it for a human.
+            is_main_brand=bool(country and c["date_start"]),
             skip_note=note,
         ))
     return out

@@ -6,7 +6,6 @@ date_end: 2027-03-28
 location:
   city: Cape Town
   country: "ZA"
-  timezone: Africa/Johannesburg
   lat: -33.9288301
   lon: 18.4172197
 url: "https://hyrox.com/event/virgin-active-hyrox-cape-town/"

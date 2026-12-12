@@ -7,7 +7,6 @@ location:
   city: New York
   country: "US"
   venue: Javits Convention Center of New York
-  timezone: America/New_York
 url: "https://athxgames.com/events/01m32wkpzn6npbb75agmenytbe"
 status: confirmed
 source: scraped

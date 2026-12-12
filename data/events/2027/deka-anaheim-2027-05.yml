@@ -7,7 +7,6 @@ location:
   city: Anaheim
   country: "US"
   venue: Anaheim Convention Center
-  timezone: America/Los_Angeles
   lat: 33.8030282
   lon: -117.9213909
 url: "https://tickets-usdk.spartan.com/event/2032"

@@ -6,7 +6,6 @@ date_end: 2027-03-21
 location:
   city: Buenos Aires
   country: "AR"
-  timezone: America/Argentina/Buenos_Aires
   lat: -34.6095579
   lon: -58.3887904
 url: "https://hyrox.com/event/hyrox-buenos-aires/"

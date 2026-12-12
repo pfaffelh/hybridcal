@@ -6,7 +6,6 @@ date_end: 2026-05-31
 location:
   city: "Riga"
   country: LV
-  timezone: Europe/Riga
   lat: 56.949398
   lon: 24.105185
 url: https://hyrox.com/event/hyrox-riga/

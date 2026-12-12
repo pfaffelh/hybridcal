@@ -6,7 +6,6 @@ date_end: 2027-03-14
 location:
   city: Las Vegas
   country: "US"
-  timezone: America/Los_Angeles
   lat: 36.1310204
   lon: -115.1501804
 url: "https://hyrox.com/event/hyrox-las-vegas-26-27/"

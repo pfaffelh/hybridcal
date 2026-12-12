@@ -6,7 +6,6 @@ date_end: 2026-11-29
 location:
   city: Singapore
   country: "SG"
-  timezone: Asia/Singapore
   lat: 1.289918
   lon: 103.851907
 url: "https://hyrox.com/event/hyrox-youngstars-singapore/"

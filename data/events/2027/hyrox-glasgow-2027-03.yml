@@ -6,7 +6,6 @@ date_end: 2027-03-14
 location:
   city: Glasgow
   country: "GB"
-  timezone: Europe/London
   lat: 55.861155
   lon: -4.2501687
 url: "https://hyrox.com/event/hyrox-glasgow-2/"

@@ -7,7 +7,6 @@ location:
   city: Alicante
   country: "ES"
   venue: Muelle Live
-  timezone: Europe/Madrid
   lat: 38.3386325
   lon: -0.48249352
 url: "https://tickets-esdk.spartan.com/event/240"

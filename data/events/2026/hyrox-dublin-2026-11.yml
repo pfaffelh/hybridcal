@@ -6,7 +6,6 @@ date_end: 2026-11-15
 location:
   city: "Dublin"
   country: IE
-  timezone: Europe/Dublin
   lat: 53.349379
   lon: -6.260559
 url: https://hyrox.com/event/hyrox-dublin/

@@ -6,7 +6,6 @@ date_end: 2027-02-28
 location:
   city: Phoenix
   country: "US"
-  timezone: America/Phoenix
   lat: 33.4484367
   lon: -112.074141
 url: "https://hyrox.com/event/inbody-hyrox-phoenix-26-27/"

@@ -6,7 +6,6 @@ date_end: 2026-10-10
 location:
   city: "Manchester"
   country: "GB"
-  timezone: Europe/London
   lat: 53.442462
   lon: -2.232455
 url: https://turfgames.com/pages/manchester-2026

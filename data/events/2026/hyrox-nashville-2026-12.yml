@@ -6,7 +6,6 @@ date_end: 2026-12-13
 location:
   city: "Nashville"
   country: US
-  timezone: America/Chicago
   lat: 36.162277
   lon: -86.774298
 url: https://hyrox.com/event/hyrox-nashville/

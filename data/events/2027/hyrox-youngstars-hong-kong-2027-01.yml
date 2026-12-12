@@ -6,7 +6,6 @@ date_end: 2027-01-10
 location:
   city: Hong Kong
   country: "HK"
-  timezone: Asia/Hong_Kong
   lat: 22.3492155
   lon: 114.1857978
 url: "https://hyrox.com/event/hyrox-youngstars-hong-kong/"

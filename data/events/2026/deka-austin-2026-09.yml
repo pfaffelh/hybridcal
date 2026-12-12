@@ -7,7 +7,6 @@ location:
   city: Austin
   country: "US"
   venue: Travis County Expo Center
-  timezone: America/Chicago
   lat: 30.2925357
   lon: -97.6278029
 url: "https://tickets-usdk.spartan.com/event/2020"

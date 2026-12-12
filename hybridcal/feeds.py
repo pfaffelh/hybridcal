@@ -1,6 +1,5 @@
 from pathlib import Path
-from datetime import datetime, time
-from zoneinfo import ZoneInfo
+from datetime import datetime, timedelta
 
 from ics import Calendar, Event as IcsEvent
 from feedgen.feed import FeedGenerator
@@ -16,9 +15,11 @@ def write_ics(events: list[Event], out_path: Path, site_url: str) -> None:
             continue
         ics_event = IcsEvent()
         ics_event.name = e.name
-        tz = ZoneInfo(e.location.timezone)
-        ics_event.begin = datetime.combine(e.date_start, time(0, 0), tzinfo=tz)
-        ics_event.end = datetime.combine(e.date_end, time(23, 59), tzinfo=tz)
+        # All-day events: no timezone needed, and the dates stay the event's
+        # local calendar days for subscribers anywhere in the world.
+        ics_event.begin = e.date_start
+        ics_event.make_all_day()
+        ics_event.end = e.date_end + timedelta(days=1)  # DTEND is exclusive
         venue = e.location.venue
         ics_event.location = (
             f"{venue}, {e.location.city}" if venue else e.location.city

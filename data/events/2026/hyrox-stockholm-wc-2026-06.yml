@@ -6,7 +6,6 @@ date_end: 2026-06-21
 location:
   city: "Stockholm"
   country: SE
-  timezone: Europe/Stockholm
   lat: 59.325117
   lon: 18.071093
 url: https://hyrox.com/event/puma-hyrox-world-championships-stockholm/

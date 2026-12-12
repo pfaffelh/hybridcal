@@ -6,7 +6,6 @@ date_end: 2027-04-04
 location:
   city: Brisbane
   country: "AU"
-  timezone: Australia/Brisbane
   lat: -27.4689623
   lon: 153.0235009
 url: "https://hyrox.com/event/hyrox-brisbane/"

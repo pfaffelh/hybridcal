@@ -6,7 +6,6 @@ date_end: 2027-05-09
 location:
   city: Sao Paulo
   country: "BR"
-  timezone: America/Sao_Paulo
   lat: -23.5506507
   lon: -46.6333824
 url: "https://hyrox.com/event/hyrox-sao-paulo/"

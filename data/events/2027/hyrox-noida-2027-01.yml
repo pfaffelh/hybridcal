@@ -6,7 +6,6 @@ date_end: 2027-01-18
 location:
   city: Noida
   country: "IN"
-  timezone: Asia/Kolkata
   lat: 28.5706333
   lon: 77.3272147
 url: "https://hyrox.com/event/hyrox-noida/"

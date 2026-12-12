@@ -1,7 +1,6 @@
 from datetime import date
 from typing import Literal
-from pydantic import BaseModel, Field, field_validator, model_validator, ValidationInfo
-import zoneinfo
+from pydantic import BaseModel, Field, model_validator, ValidationInfo
 
 EventStatus = Literal["confirmed", "tentative", "cancelled"]
 EventSource = Literal["organizer", "community", "scraped"]
@@ -11,18 +10,8 @@ class Location(BaseModel):
     city: str
     country: str = Field(..., pattern=r"^[A-Z]{2}$")
     venue: str | None = None
-    timezone: str
     lat: float | None = None
     lon: float | None = None
-
-    @field_validator("timezone")
-    @classmethod
-    def validate_tz(cls, v: str) -> str:
-        try:
-            zoneinfo.ZoneInfo(v)
-        except zoneinfo.ZoneInfoNotFoundError:
-            raise ValueError(f"Invalid IANA timezone: {v}")
-        return v
 
 
 class ScheduleEntry(BaseModel):

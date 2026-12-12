@@ -7,7 +7,6 @@ location:
   city: Makati
   country: "PH"
   venue: Space at One Ayala
-  timezone: Asia/Manila
   lat: 14.5502448
   lon: 121.0277562
 url: "https://tickets-phdk.spartan.com/event/2"

@@ -6,7 +6,6 @@ date_end: 2027-04-25
 location:
   city: Atlanta
   country: "US"
-  timezone: America/New_York
   lat: 33.7544657
   lon: -84.3898151
 url: "https://hyrox.com/event/factor_-hyrox-atlanta/"

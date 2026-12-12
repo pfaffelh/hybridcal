@@ -6,7 +6,6 @@ date_end: 2027-04-18
 location:
   city: Nagoya
   country: "JP"
-  timezone: Asia/Tokyo
   lat: 35.1851045
   lon: 136.8998438
 url: "https://hyrox.com/event/hyrox-nagoya/"

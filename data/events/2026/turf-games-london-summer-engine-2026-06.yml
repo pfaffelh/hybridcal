@@ -6,7 +6,6 @@ date_end: 2026-06-28
 location:
   city: "London"
   country: "GB"
-  timezone: Europe/London
   lat: 51.507446
   lon: -0.127765
 url: https://turfgames.com/blogs/other/engine-london-summer-2026

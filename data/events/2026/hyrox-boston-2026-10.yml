@@ -6,7 +6,6 @@ date_end: 2026-10-11
 location:
   city: "Boston"
   country: US
-  timezone: America/New_York
   lat: 42.358834
   lon: -71.057830
 url: https://hyrox.com/event/hwpo-hyrox-boston-26-27/

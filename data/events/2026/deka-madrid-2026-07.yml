@@ -7,7 +7,6 @@ location:
   city: Madrid
   country: "ES"
   venue: Madrid Arena
-  timezone: Europe/Madrid
   lat: 40.4130096
   lon: -3.74078466
 url: "https://tickets-esdk.spartan.com/event/145"

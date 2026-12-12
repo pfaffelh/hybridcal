@@ -6,7 +6,6 @@ date_end: 2027-04-04
 location:
   city: Rotterdam
   country: "NL"
-  timezone: Europe/Amsterdam
   lat: 51.8832963
   lon: 4.4883655
 url: "https://hyrox.com/event/hyrox-rotterdam/"

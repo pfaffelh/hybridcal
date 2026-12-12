@@ -6,7 +6,6 @@ date_end: 2027-03-21
 location:
   city: Madrid
   country: "ES"
-  timezone: Europe/Madrid
   lat: 40.4674948
   lon: -3.6193668
 url: "https://hyrox.com/event/hyrox-madrid/"

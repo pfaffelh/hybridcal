@@ -7,7 +7,6 @@ location:
   city: Chicago
   country: "US"
   venue: Navy Pier
-  timezone: America/Chicago
   lat: 41.8916446
   lon: -87.610015
 url: "https://tickets-usdk.spartan.com/event/2000"

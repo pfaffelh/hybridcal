@@ -7,7 +7,6 @@ location:
   city: Milan
   country: "IT"
   venue: Fiera Milano
-  timezone: Europe/Rome
 url: "https://athxgames.com/events/01ktkx9y8tf4a4g88n2jrprvxb"
 status: confirmed
 source: scraped

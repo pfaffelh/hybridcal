@@ -6,7 +6,6 @@ date_end: 2026-09-20
 location:
   city: Maastricht
   country: NL
-  timezone: Europe/Amsterdam
   lat: 50.851244
   lon: 5.690977
 url: https://hyrox.com/event/hyrox-youngstars-maastricht/

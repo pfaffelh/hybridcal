@@ -7,7 +7,6 @@ location:
   city: Turin
   country: "IT"
   venue: TANA DEI LUPI
-  timezone: Europe/Rome
   lat: 45.0484
   lon: 7.48949
 url: "https://tickets-euda.spartan.com/event/111"

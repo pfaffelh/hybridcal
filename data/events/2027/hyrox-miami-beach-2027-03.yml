@@ -6,7 +6,6 @@ date_end: 2027-03-28
 location:
   city: Miami Beach
   country: "US"
-  timezone: America/New_York
   lat: 25.7929198
   lon: -80.1353006
 url: "https://hyrox.com/event/sweat-pals-hyrox-miami-beach-26-27/"

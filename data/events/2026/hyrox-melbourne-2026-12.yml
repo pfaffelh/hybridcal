@@ -6,7 +6,6 @@ date_end: 2026-12-13
 location:
   city: Melbourne
   country: AU
-  timezone: Australia/Melbourne
   lat: -37.814245
   lon: 144.963173
 url: https://hyrox.com/event/hyrox-melbourne/

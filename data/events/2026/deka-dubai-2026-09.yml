@@ -7,7 +7,6 @@ location:
   city: Dubai
   country: "AE"
   venue: Coca-Cola Arena
-  timezone: Asia/Dubai
   lat: 25.2043102
   lon: 55.2653822
 url: "https://tickets-aedk.spartan.com/event/10"

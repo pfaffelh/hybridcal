@@ -6,7 +6,6 @@ date_end: null
 location:
   city: Dubai
   country: AE
-  timezone: Asia/Dubai
   lat: 25.2048
   lon: 55.2708
 url: https://apexgames.fit/events/

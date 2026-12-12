@@ -7,7 +7,6 @@ location:
   city: Sant Agustí des Vedrà
   country: "ES"
   venue: "Camp Municipal d'Esports de Sant Agusti"
-  timezone: Europe/Madrid
   lat: 38.9495592
   lon: 1.2887325
 url: "https://tickets-esdk.spartan.com/event/210"

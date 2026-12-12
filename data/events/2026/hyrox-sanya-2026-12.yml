@@ -6,7 +6,6 @@ date_end: 2026-12-06
 location:
   city: "Sanya"
   country: CN
-  timezone: Asia/Shanghai
   lat: 18.253466
   lon: 109.503439
 url: https://hyrox.com/event/30454/

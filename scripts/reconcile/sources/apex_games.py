@@ -39,16 +39,7 @@ UA = ("Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 "
       "(KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36")
 
 # Apex läuft im MENA-Raum (Ranking heißt "MENA leaderboard").
-COUNTRY_TZ = {
-    "AE": "Asia/Dubai",
-    "BH": "Asia/Bahrain",
-    "EG": "Africa/Cairo",
-    "JO": "Asia/Amman",
-    "KW": "Asia/Kuwait",
-    "OM": "Asia/Muscat",
-    "QA": "Asia/Qatar",
-    "SA": "Asia/Riyadh",
-}
+COUNTRIES = ("AE", "BH", "EG", "JO", "KW", "OM", "QA", "SA")
 
 DEFAULT_CATEGORIES = [
     "solo-pro-men", "solo-pro-women", "solo-open-men", "solo-open-women",
@@ -122,7 +113,7 @@ def _geocode(query: str) -> tuple[str, float, float] | None:
         return _geo_cache[query]
     params = urllib.parse.urlencode({
         "q": query, "format": "json", "addressdetails": "1", "limit": "1",
-        "countrycodes": ",".join(c.lower() for c in COUNTRY_TZ),
+        "countrycodes": ",".join(c.lower() for c in COUNTRIES),
     })
     req = urllib.request.Request(f"{_GEO_URL}?{params}",
                                  headers={"User-Agent": _GEO_UA})
@@ -225,7 +216,6 @@ def _record(card: dict) -> SourceRecord:
         city=city,
         country=country,
         venue=venue,
-        timezone=COUNTRY_TZ.get(country, ""),
         lat=lat,
         lon=lon,
         url=card["url"] or EVENTS_URL,

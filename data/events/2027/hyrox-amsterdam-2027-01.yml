@@ -6,7 +6,6 @@ date_end: 2027-01-31
 location:
   city: Amsterdam
   country: "NL"
-  timezone: Europe/Amsterdam
   lat: 52.3412264
   lon: 4.8899065
 url: "https://hyrox.com/event/hyrox-amsterdam/"

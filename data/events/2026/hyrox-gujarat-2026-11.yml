@@ -6,7 +6,6 @@ date_end: 2026-11-28
 location:
   city: Gujarat
   country: "IN"
-  timezone: Asia/Kolkata
   lat: 22.3850051
   lon: 71.745261
 url: "https://hyrox.com/event/hyrox-gujarat/"

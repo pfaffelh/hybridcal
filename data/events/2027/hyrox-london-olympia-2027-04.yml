@@ -6,7 +6,6 @@ date_end: 2027-05-02
 location:
   city: London Olympia
   country: "GB"
-  timezone: Europe/London
   lat: 51.4931447
   lon: -0.2087093
 url: "https://hyrox.com/event/hyrox-london-olympia-2/"

@@ -7,7 +7,6 @@ location:
   city: Hanscom AFB
   country: "US"
   venue: Hanscom Fitness & Sports Center
-  timezone: America/New_York
   lat: 42.458
   lon: -71.2743
 url: "https://tickets-usdk.spartan.com/event/2027"

@@ -6,7 +6,6 @@ date_end: 2026-11-22
 location:
   city: "Poznań"
   country: PL
-  timezone: Europe/Warsaw
   lat: 52.400663
   lon: 16.919733
 url: https://hyrox.com/event/hyrox-poznan/

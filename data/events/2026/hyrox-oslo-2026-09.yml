@@ -6,7 +6,6 @@ date_end: 2026-09-27
 location:
   city: "Oslo"
   country: "NO"
-  timezone: Europe/Oslo
   lat: 59.913330
   lon: 10.738970
 url: https://hyrox.com/event/hyrox-oslo/

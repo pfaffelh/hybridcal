@@ -7,7 +7,6 @@ location:
   city: ""
   country: "PH"
   venue: TBD
-  timezone: Asia/Manila
   lat: 14.55933264
   lon: 121.02314734
 url: "https://tickets-phdk.spartan.com/event/6"

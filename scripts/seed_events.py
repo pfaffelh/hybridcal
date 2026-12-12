@@ -44,7 +44,6 @@ date_end: {date_end}
 location:
   city: {_q(city)}
   country: {country}{venue_line}
-  timezone: {tz}
 url: {_q(url)}
 status: confirmed
 source: scraped
@@ -71,7 +70,6 @@ location:
   city: {_q(city)}
   country: {country}
   venue: {_q(venue)}
-  timezone: {tz}
 url: {_q(url)}
 status: confirmed
 source: scraped
@@ -94,7 +92,6 @@ location:
   city: {_q(city)}
   country: {country}
   venue: {_q(venue)}
-  timezone: {tz}
 url: {_q(url)}
 status: confirmed
 source: scraped

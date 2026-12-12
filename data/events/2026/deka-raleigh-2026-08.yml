@@ -7,7 +7,6 @@ location:
   city: Raleigh
   country: "US"
   venue: Raleigh Convention Center
-  timezone: America/New_York
   lat: 35.7738033
   lon: -78.6436776
 url: "https://tickets-usdk.spartan.com/event/2005"

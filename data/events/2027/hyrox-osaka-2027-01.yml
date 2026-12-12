@@ -6,7 +6,6 @@ date_end: 2027-01-24
 location:
   city: Osaka
   country: "JP"
-  timezone: Asia/Tokyo
   lat: 34.637259
   lon: 135.4200149
 url: "https://hyrox.com/event/byd-hyrox-osaka/"

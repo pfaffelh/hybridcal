@@ -6,7 +6,6 @@ date_end: 2027-02-07
 location:
   city: Bilbao
   country: "ES"
-  timezone: Europe/Madrid
   lat: 43.2905577
   lon: -2.9920475
 url: "https://hyrox.com/event/hyrox-bilbao/"

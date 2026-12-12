@@ -7,7 +7,6 @@ location:
   city: Houston
   country: "US"
   venue: Reliant Park
-  timezone: America/Chicago
 url: "https://athxgames.com/events/01m52cq7h7hmngw4w6v1ptbfd9"
 status: confirmed
 source: scraped

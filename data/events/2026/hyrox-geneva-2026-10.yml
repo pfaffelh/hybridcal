@@ -6,7 +6,6 @@ date_end: 2026-10-11
 location:
   city: "Geneva"
   country: CH
-  timezone: Europe/Zurich
   lat: 46.201756
   lon: 6.146601
 url: https://hyrox.com/event/hyrox-geneva/

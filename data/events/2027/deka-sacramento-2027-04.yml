@@ -7,7 +7,6 @@ location:
   city: Sacramento
   country: "US"
   venue: Sacramento SAFE Credit Union Convention Center
-  timezone: America/Los_Angeles
   lat: 38.5777649
   lon: -121.529283
 url: "https://tickets-usdk.spartan.com/event/2030"

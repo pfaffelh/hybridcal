@@ -7,7 +7,6 @@ location:
   city: Liverpool Waterfront
   country: "GB"
   venue: Exhibition Centre Liverpool
-  timezone: Europe/London
   lat: 53.39532
   lon: -2.99024
 url: "https://tickets-gbdk.spartan.com/event/241"

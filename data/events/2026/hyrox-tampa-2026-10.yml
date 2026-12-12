@@ -6,7 +6,6 @@ date_end: 2026-10-25
 location:
   city: "Tampa"
   country: US
-  timezone: America/New_York
   lat: 27.944985
   lon: -82.458311
 url: https://hyrox.com/event/hyrox-tampa/

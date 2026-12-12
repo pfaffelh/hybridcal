@@ -6,7 +6,6 @@ date_end: 2027-05-16
 location:
   city: Lyon
   country: "FR"
-  timezone: Europe/Paris
   lat: 45.7384229
   lon: 4.9425376
 url: "https://hyrox.com/event/hyrox-lyon-s26-27/"

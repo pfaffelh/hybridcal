@@ -7,7 +7,6 @@ location:
   city: Atlanta
   country: "US"
   venue: Georgia World Congress Center
-  timezone: America/New_York
   lat: 33.7608211
   lon: -84.403754
 url: "https://tickets-usdk.spartan.com/event/2019"

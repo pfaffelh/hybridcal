@@ -6,7 +6,6 @@ date_end: 2026-10-04
 location:
   city: "Toronto"
   country: CA
-  timezone: America/Toronto
   lat: 43.653482
   lon: -79.383935
 url: https://hyrox.com/event/goodlife-hyrox-toronto-26-27/

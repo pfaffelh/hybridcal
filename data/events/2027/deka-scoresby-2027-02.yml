@@ -7,7 +7,6 @@ location:
   city: Scoresby
   country: "AU"
   venue: Caribbean Park
-  timezone: Australia/Melbourne
   lat: -37.9049484
   lon: 145.2089488
 url: "https://tickets-audk.spartan.com/event/100"

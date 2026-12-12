@@ -50,7 +50,6 @@ date_end: {date_end}
 location:
   city: {_q(city)}
   country: {_q(country)}{venue_line}
-  timezone: {tz}
 url: {_q(url)}
 status: confirmed
 source: scraped

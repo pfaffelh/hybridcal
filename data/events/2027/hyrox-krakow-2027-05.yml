@@ -6,7 +6,6 @@ date_end: 2027-05-09
 location:
   city: Krakow
   country: "PL"
-  timezone: Europe/Warsaw
   lat: 50.0469432
   lon: 19.9971534
 url: "https://hyrox.com/event/hyrox-krakow-26-27/"

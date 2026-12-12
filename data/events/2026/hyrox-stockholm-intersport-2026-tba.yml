@@ -5,7 +5,6 @@ format: hyrox
 location:
   city: Stockholm
   country: SE
-  timezone: Europe/Stockholm
   lat: 59.325117
   lon: 18.071093
 url: https://hyrox.com/event/intersport-hyrox-stockholm-arena/

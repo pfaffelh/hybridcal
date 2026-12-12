@@ -52,7 +52,6 @@ class SourceRecord:
     city: str
     country: str          # ISO-3166-1 alpha-2
     venue: str | None = None
-    timezone: str = ""
     lat: float | None = None
     lon: float | None = None
     url: str = ""
@@ -133,7 +132,6 @@ _LOC_SCALAR_RE = {
     "city":     r"^  city:.*$",
     "country":  r"^  country:.*$",
     "venue":    r"^  venue:.*$",
-    "timezone": r"^  timezone:.*$",
     "lat":      r"^  lat:.*$",
     "lon":      r"^  lon:.*$",
 }
@@ -202,8 +200,6 @@ def write_new_event_yaml(rec: SourceRecord, year_dir: Path) -> Path:
     ]
     if rec.venue:
         lines.append(f"  venue: {_yaml_quote(rec.venue)}")
-    if rec.timezone:
-        lines.append(f"  timezone: {rec.timezone}")
     if rec.lat is not None:
         lines.append(f"  lat: {rec.lat}")
         lines.append(f"  lon: {rec.lon}")

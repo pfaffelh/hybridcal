@@ -7,7 +7,6 @@ location:
   city: Mexico City
   country: "MX"
   venue: Centro Banamex
-  timezone: America/Mexico_City
 url: "https://athxgames.com/events/01m3qd6fzn88yx2e6zvt6h41c6"
 status: confirmed
 source: scraped

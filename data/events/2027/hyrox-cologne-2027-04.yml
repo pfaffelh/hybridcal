@@ -6,7 +6,6 @@ date_end: 2027-04-11
 location:
   city: Cologne
   country: "DE"
-  timezone: Europe/Berlin
   lat: 50.938361
   lon: 6.959974
 url: "https://hyrox.com/event/all-inclusive-fitness-hyrox-cologne/"

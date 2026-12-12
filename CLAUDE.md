@@ -75,9 +75,8 @@ Heutiges UA-Snippet, das überall durchkommt:
 - ⚠ **`country_code` ist kein sauberes ISO:** Mix aus Eigen-Codes (`GE`/`UK`/
   `SP`), alpha-2 und seit 2026-11 alpha-3 (`GER`, `AUS`, `AUT`, `USA`, `ESP`).
   Alles explizit in `_DD_COUNTRY_TO_ISO` mappen — nie abschneiden (`GER[:2]`
-  = Georgien → alle DE-Events fielen ohne Zeitzone raus). Teils auch schlicht
-  falsch (Gent kam als `NL` mit NL-Landesmitte-Koordinaten). Mehrzonen-Länder
-  (AU/US/CA/MX) bekommen die Zeitzone aus lat/lon (`_region_tz`).
+  = Georgien → alle DE-Events fielen raus). Teils auch schlicht
+  falsch (Gent kam als `NL` mit NL-Landesmitte-Koordinaten).
 - Gotchas: Akzente (Málaga, Nürnberg → "NURNBURG"), Gqeberha-Schreibweise,
   Venue-statt-Stadt ("LEE VALLEY" = unser London) → Datum+Land-Fallback.
 
@@ -94,11 +93,6 @@ Heutiges UA-Snippet, das überall durchkommt:
   aber noch nicht ticketed Events (z.B. mehrere 2027er) haben **noch keine
   Detailseite** → generische `/events`-URL behalten und `status: tentative`
   setzen, bis die Buchung live ist.
-- **Zeitzonen im Plugin:** `COUNTRY_TZ` + `CITY_TZ` (US pro Stadt!) in
-  `sources/athx.py`. Neues Land/neue US-Stadt → dort ergänzen; sonst wird
-  das Event nicht angelegt, sondern im PR-Body gemeldet. (Bis 2026-10 stand
-  pauschal `US → America/New_York` drin und Länder wie SE/PL fehlten →
-  YAMLs ohne `timezone` brachen drei Läufe lang den Build.)
 
 ### DEKA (Spartan)
 - **API** (gefunden via Sniffen von `deka.fit/en/race/find-race`):
@@ -275,7 +269,7 @@ Serien-Massen-Update). Beispiel-Durchlauf: Black Forest Major Games
    `data/events/<jahr>/<slug>.yml`. Schema-Details in der Slug-Sektion unten.
 6. **YAML schreiben** nach dem `other`-Muster (s. STYREKX-Beispiel):
    `slug, name, format, date_start, date_end, location{city,country,venue,
-   timezone,lat,lon}, url, status, source: scraped, categories: [], notes,
+   lat,lon}, url, status, source: scraped, categories: [], notes,
    notes_en`. `url:` auf die Einzelveranstaltung. `notes` = DE-Basis,
    `notes_en` = Übersetzung (beide, i18n-Konvention).
 7. **Validieren:** `BASE_PATH= .venv/bin/python build.py` (Cross-Reference-
@@ -350,7 +344,7 @@ geht durch menschliches Review.
    mit stabiler `source_id`.
 2. Matching mit bestehenden YAMLs **ausschließlich über `source_id`**.
 3. Für gematchte Events vergleicht er die Felder
-   `date_start`, `date_end`, `url`, `location.{city,country,venue,timezone,lat,lon}`
+   `date_start`, `date_end`, `url`, `location.{city,country,venue,lat,lon}`
    und schreibt Änderungen direkt ins YAML.
    `categories` und `name` werden **nie** automatisch geändert
    (kuratiert; manuelle Pflege).
@@ -404,11 +398,12 @@ geocodet die per Nominatim. Details:
   Bbox geht als `viewbox`+`bounded=1` in die Nominatim-Query — reines
   Nachfiltern reicht nicht: "Athens" hat in den Top-5 **keinen**
   griechischen Treffer.
-- **`timezone` ist Pflichtfeld** (`hybridcal/models.py`, IANA-validiert).
-  Ohne Land *und* Zeitzone wird nichts angelegt (`is_main_brand=False`),
-  sondern mit Begründung im PR-Body gemeldet (`skip_note`). Neue Länder
-  → `_COUNTRY_TZ` ergänzen; Mehrzonen-Länder (US/CA/MX/BR/AU, Kanaren)
-  → `_CITY_TZ`.
+- **Keine Zeitzonen** (seit 2026-12 komplett entfernt): Website/Kalender
+  arbeiten mit reinen Daten, der ICS-Feed exportiert ganztägige Termine
+  (`DTSTART;VALUE=DATE`). Pflicht für Neuanlagen ist ein gültiges
+  ISO-2-**Land** (`run.py` prüft gegen `iso3166.tab`; sonst Hinweis im
+  PR-Body). Nicht wieder einführen — früher blockierten fehlende
+  Zonen-Mappings regelmäßig neue Events.
 - `venue` setzt das Plugin bewusst **nicht**: die Adressen sind zu
   uneinheitlich (mal "Messe Basel", mal "600 E Grand Ave"), und nur
   2/68 Bestands-YAMLs pflegen das Feld überhaupt.
