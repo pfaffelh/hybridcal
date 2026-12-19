@@ -1,0 +1,18 @@
+slug: deka-johannesburg-2027-03
+name: 2027 DEKA FIT Johannesburg
+format: deka
+date_start: 2027-03-12
+date_end: 2027-03-14
+location:
+  city: Johannesburg
+  country: "ZA"
+  venue: "Old Park Station, Johannesburg, South Africa"
+  lat: 26.2041
+  lon: 28.0473
+url: "https://tickets-ZADK.spartan.com/event/3"
+status: confirmed
+source: scraped
+source_id: "11896"
+categories:
+  - deka-fit-singles
+  - deka-fit-pairs

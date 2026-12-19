@@ -1,0 +1,23 @@
+slug: hyrox-shanghai-2027-02
+name: ZhongAn HYROX Shanghai
+format: hyrox
+date_start: 2027-02-26
+date_end: 2027-02-28
+location:
+  city: Shanghai
+  country: "CN"
+  lat: 31.2312707
+  lon: 121.4700152
+url: "https://hyrox.com/event/hyrox-shanghai/"
+status: confirmed
+source: scraped
+source_id: "59556"
+categories:
+  - singles-pro-men
+  - singles-pro-women
+  - singles-open-men
+  - singles-open-women
+  - doubles-men
+  - doubles-women
+  - doubles-mixed
+  - relay-mixed
