@@ -1,0 +1,23 @@
+slug: hyrox-berlin-2027-05
+name: Gillette HYROX Berlin
+format: hyrox
+date_start: 2027-05-21
+date_end: 2027-05-30
+location:
+  city: Berlin
+  country: "DE"
+  lat: 52.5173885
+  lon: 13.3951309
+url: "https://hyrox.com/event/gillette-hyrox-berlin/"
+status: confirmed
+source: scraped
+source_id: "59565"
+categories:
+  - singles-pro-men
+  - singles-pro-women
+  - singles-open-men
+  - singles-open-women
+  - doubles-men
+  - doubles-women
+  - doubles-mixed
+  - relay-mixed

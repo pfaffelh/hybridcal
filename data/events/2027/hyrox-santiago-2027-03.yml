@@ -1,0 +1,23 @@
+slug: hyrox-santiago-2027-03
+name: HYROX Santiago
+format: hyrox
+date_start: 2027-03-06
+date_end: 2027-03-07
+location:
+  city: Santiago
+  country: "CL"
+  lat: -33.4376995
+  lon: -70.6510671
+url: "https://hyrox.com/event/hyrox-santiago/"
+status: confirmed
+source: scraped
+source_id: "59061"
+categories:
+  - singles-pro-men
+  - singles-pro-women
+  - singles-open-men
+  - singles-open-women
+  - doubles-men
+  - doubles-women
+  - doubles-mixed
+  - relay-mixed

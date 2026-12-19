@@ -1,0 +1,23 @@
+slug: hyrox-leon-2027-05
+name: BBVA HYROX LEON
+format: hyrox
+date_start: 2027-05-22
+date_end: 2027-05-23
+location:
+  city: Leon
+  country: "US"
+  lat: 31.2715127
+  lon: -95.9953382
+url: "https://hyrox.com/event/bbva-hyrox-leon/"
+status: confirmed
+source: scraped
+source_id: "59551"
+categories:
+  - singles-pro-men
+  - singles-pro-women
+  - singles-open-men
+  - singles-open-women
+  - doubles-men
+  - doubles-women
+  - doubles-mixed
+  - relay-mixed
