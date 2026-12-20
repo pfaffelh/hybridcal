@@ -1,0 +1,23 @@
+slug: hyrox-hanoi-2027-03
+name: AIA HYROX Hanoi
+format: hyrox
+date_start: 2027-03-06
+date_end: 2027-03-07
+location:
+  city: Hanoi
+  country: "VN"
+  lat: 21.0283334
+  lon: 105.854041
+url: "https://hyrox.com/event/hyrox-hanoi/"
+status: confirmed
+source: scraped
+source_id: "58674"
+categories:
+  - singles-pro-men
+  - singles-pro-women
+  - singles-open-men
+  - singles-open-women
+  - doubles-men
+  - doubles-women
+  - doubles-mixed
+  - relay-mixed

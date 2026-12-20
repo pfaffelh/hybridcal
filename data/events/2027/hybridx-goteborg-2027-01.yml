@@ -10,7 +10,7 @@ location:
   lat: 57.6993
   lon: 11.9877
 url: "https://hybridx.fit/en/checkout?event=event%3A019eacfb-947a-7321-96dd-7373ba382169"
-status: confirmed
+status: tentative
 source: scraped
 categories:
   - singles-open-men

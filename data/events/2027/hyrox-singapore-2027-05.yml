@@ -1,0 +1,23 @@
+slug: hyrox-singapore-2027-05
+name: AIA HYROX SINGAPORE
+format: hyrox
+date_start: 2027-05-14
+date_end: 2027-05-16
+location:
+  city: Singapore
+  country: "SG"
+  lat: 1.357107
+  lon: 103.8194992
+url: "https://hyrox.com/event/hyrox-singapore-2/"
+status: confirmed
+source: scraped
+source_id: "59644"
+categories:
+  - singles-pro-men
+  - singles-pro-women
+  - singles-open-men
+  - singles-open-women
+  - doubles-men
+  - doubles-women
+  - doubles-mixed
+  - relay-mixed

@@ -1,0 +1,19 @@
+slug: hyrox-youngstars-berlin-2027-05
+name: HYROX Youngstars Berlin
+format: hyrox-youngstars
+date_start: 2027-05-29
+date_end: 2027-05-29
+location:
+  city: Berlin
+  country: "DE"
+  lat: 52.5173885
+  lon: 13.3951309
+url: "https://hyrox.com/event/hyrox-youngstars-berlin/"
+status: confirmed
+source: scraped
+source_id: "59567"
+categories:
+  - youngstars-8-9
+  - youngstars-10-11
+  - youngstars-12-13
+  - youngstars-14-15
