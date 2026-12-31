@@ -13,6 +13,7 @@ from __future__ import annotations
 
 import json
 import os
+import re
 import urllib.request
 import urllib.parse
 from collections import defaultdict
@@ -86,9 +87,48 @@ CITY_ALIAS = {
 }
 
 
+# Gym rows sometimes carry a region instead of a city. Keyed by venue, because
+# the region itself is ambiguous (Alberta = Edmonton or Calgary).
+VENUE_CITY = {
+    "competitive fit": "Edmonton",
+}
+
+# Partner-gym formats we list despite the affiliate filter. Only the full
+# Deadly Erg (row + 6 labours + ski + 6 labours + bike); ERG 2/3, the
+# single-machine ergs, DFT, Strong, Barbell ... stay filtered.
+GYM_RACE_TYPES = {"ERG"}
+
+ERG_NOTES = """\
+Deadly Erg — Indoor-Variante von Deadly Dozen in einem Partnerstudio, **ohne
+Laufen**: 1,6 km Rudern, sechs Kraftstationen („Labours“), 1,6 km SkiErg,
+sechs weitere Labours, 1,6 km BikeErg."""
+ERG_NOTES_EN = """\
+Deadly Erg — indoor version of Deadly Dozen at a partner gym, **no running**:
+1.6 km row, six strength stations ("Labours"), 1.6 km SkiErg, six more
+Labours, 1.6 km BikeErg."""
+
+_MONTHS = ["january", "february", "march", "april", "may", "june", "july",
+           "august", "september", "october", "november", "december"]
+
+
+def _is_listed_gym_race(row: dict) -> bool:
+    return (row.get("event_type") == "gym"
+            and (row.get("race_type") or "").strip().upper() in GYM_RACE_TYPES)
+
+
+def _url_date_conflict(url: str, d: date) -> bool:
+    """True if the ticket slug ('...---19-june-27') names another day than the
+    row — then either the date or the link is wrong upstream."""
+    m = re.search(r"-(\d{1,2})-(" + "|".join(_MONTHS) + r")\b", url.lower())
+    return bool(m) and (int(m[1]), _MONTHS.index(m[2]) + 1) != (d.day, d.month)
+
+
 def _row_city(row: dict) -> str:
     """Title-case the city, applying our alias table. Supabase stores
     'STRASBOURG' / 'NURNBURG' / 'LEE VALLEY'."""
+    by_venue = VENUE_CITY.get((row.get("venue_name") or "").strip().lower())
+    if by_venue:
+        return by_venue
     raw = (row.get("venue_city") or "").strip()
     if not raw:
         return ""
@@ -166,10 +206,49 @@ def _is_main_brand(url: str) -> bool:
     return False
 
 
+def _coords(row: dict) -> tuple[float | None, float | None]:
+    try:
+        return float(row["latitude"]), float(row["longitude"])
+    except (KeyError, TypeError, ValueError):
+        return None, None
+
+
+def _gym_record(row: dict, d: date, city: str, country: str) -> SourceRecord:
+    url = _row_url(row)
+    venue = (row.get("venue_name") or "").strip() or None
+    lat, lon = _coords(row)
+    skip_note = ""
+    if not url:
+        skip_note = f"Deadly Erg {city} ({venue}, {d}): keine Ticket-URL → nicht angelegt"
+    elif _url_date_conflict(url, d):
+        skip_note = (f"Deadly Erg {city} ({venue}, {d}): Ticket-Link nennt ein "
+                     f"anderes Datum → nicht angelegt, bitte prüfen: {url}")
+    return SourceRecord(
+        source_id=_row_id(row),
+        format=FORMAT_ID,
+        name=f"Deadly Erg {country}: {city}",
+        date_start=d,
+        date_end=d,
+        city=city,
+        country=country,
+        venue=venue,
+        lat=lat,
+        lon=lon,
+        url=url,
+        suggested_slug=f"deadly-erg-{slugify(city)}-{d.strftime('%Y-%m')}",
+        is_main_brand=not skip_note,
+        skip_note=skip_note,
+        notes=ERG_NOTES,
+        notes_en=ERG_NOTES_EN,
+    )
+
+
 def fetch() -> list[SourceRecord]:
-    """Return one SourceRecord per (city, date) group of Supabase rows."""
+    """Return one SourceRecord per (city, date) group of Supabase rows.
+    Deadly Erg gym races are kept apart and yield one record each."""
     rows = _fetch_raw()
     groups: dict[tuple, list[dict]] = defaultdict(list)
+    gym_records: list[SourceRecord] = []
     for row in rows:
         d = _parse_date(row.get("race_date"))
         if d is None:
@@ -177,6 +256,9 @@ def fetch() -> list[SourceRecord]:
         city = _row_city(row)
         country = _row_country(row)
         if not city or not country:
+            continue
+        if _is_listed_gym_race(row):
+            gym_records.append(_gym_record(row, d, city, country))
             continue
         key = (deaccent(city).lower(), d, country)
         groups[key].append(row)
@@ -211,4 +293,4 @@ def fetch() -> list[SourceRecord]:
             suggested_slug=f"deadly-dozen-{slugify(city)}-{d.strftime('%Y-%m')}",
             is_main_brand=_is_main_brand(url),
         ))
-    return records
+    return records + gym_records

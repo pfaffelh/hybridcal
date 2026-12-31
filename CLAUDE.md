@@ -77,6 +77,15 @@ Heutiges UA-Snippet, das überall durchkommt:
   Alles explizit in `_DD_COUNTRY_TO_ISO` mappen — nie abschneiden (`GER[:2]`
   = Georgien → alle DE-Events fielen raus). Teils auch schlicht
   falsch (Gent kam als `NL` mit NL-Landesmitte-Koordinaten).
+- **Gym-Events** (`event_type: gym`, Partnerstudios: DFT, Strong, Barbell,
+  Ski/Row/Bike Erg …) filtert der Reconciler bewusst heraus. **Ausnahme:
+  volles Deadly Erg** (`race_type: ERG`, Row + 6 Labours + Ski + 6 Labours +
+  Bike, ohne Laufen; Entscheidung 2026-12-31) → eigener Record, Slug
+  `deadly-erg-<stadt>-<jahr>-<monat>`, mit Venue und Notes. Weitere Formate
+  (z.B. `ERG 2`/`ERG3`) über `GYM_RACE_TYPES` in `sources/deadly_dozen.py`.
+  Nennt der Ticket-Link ein anderes Datum als die Zeile, wird nicht
+  angelegt, sondern im PR-Body gemeldet. `venue_city` ist bei Gyms teils
+  eine Region ("Alberta" = Edmonton) → `VENUE_CITY`-Alias.
 - Gotchas: Akzente (Málaga, Nürnberg → "NURNBURG"), Gqeberha-Schreibweise,
   Venue-statt-Stadt ("LEE VALLEY" = unser London) → Datum+Land-Fallback.
 
@@ -199,7 +208,7 @@ Heutiges UA-Snippet, das überall durchkommt:
   `offers.availability`). Robuster als Markup-Parsing — bei einem
   erneuten Redesign zuerst prüfen, ob das JSON-LD noch da ist.
 - `url:` = `hybridx.fit/en/checkout?event=event%3A<uuid>` (200, auch vor
-  Verkaufsstart). `InStock` → `confirmed`, `PreOrder` ("Notify me") →
+  Verkaufsstart). `InStock`/`SoldOut` → `confirmed`, `PreOrder` ("Notify me") →
   `tentative`. Vergangene Rennen fehlen im JSON-LD.
 - 8 Stationen ohne Laufrunden dazwischen (Ergs + Curve-Laufband 2500 m);
   Pro-Gewichte stehen nur im Rulebook-PDF.

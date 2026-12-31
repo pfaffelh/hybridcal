@@ -69,6 +69,9 @@ class SourceRecord:
     # Optional: the plugin also manages `status` (e.g. tentative →
     # confirmed once tickets go live). Empty = plugin leaves status alone.
     status: str = ""
+    # Optional notes (DE base + EN), written only when creating a new YAML.
+    notes: str = ""
+    notes_en: str = ""
 
     def end_date(self) -> date | None:
         return self.date_end or self.date_start
@@ -213,6 +216,10 @@ def write_new_event_yaml(rec: SourceRecord, year_dir: Path) -> Path:
             lines.append(f"  - {c}")
     else:
         lines.append("categories: []")
+    for key, text in (("notes", rec.notes), ("notes_en", rec.notes_en)):
+        if text:
+            lines.append(f"{key}: |")
+            lines += [f"  {ln}" if ln else "" for ln in text.splitlines()]
     out.write_text("\n".join(lines) + "\n")
     return out
 

@@ -283,7 +283,7 @@ def render_pr_body(results: list[ReconcileResult], url_results) -> str:
                           "ergänzen")
             elif r.fmt == "deadly-dozen":
                 detail = ("Affiliate-Gym-Records: Deadly Barbell / "
-                          "Deadly ERG / DFT etc. an Partner-Gyms — "
+                          "Deadly Strong / DFT etc. an Partner-Gyms — "
                           "passen nicht ins Hybrid-Profil")
             elif r.fmt in ("apex-games", "hybridx"):
                 detail = ("Karten ohne genaues Datum oder ohne "

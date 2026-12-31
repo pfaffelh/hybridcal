@@ -11,7 +11,7 @@ Redesigns besser als Markup-Parsing.
 
 Stabile source_id = die Event-UUID aus offers.url; die Checkout-URL ist
 auch die event-spezifische `url:` (liefert 200, auch vor Verkaufsstart).
-offers.availability `InStock` → confirmed, sonst (`PreOrder` =
+offers.availability `InStock`/`SoldOut` → confirmed, sonst (`PreOrder` =
 "Notify me") → tentative. Venue "TBD" = noch nicht bekannt.
 Vergangene Rennen stehen nicht im JSON-LD.
 """
@@ -132,7 +132,7 @@ def parse_cards(body: str) -> list[dict]:
             "country": (addr.get("addressCountry") or "").strip().upper(),
             "venue": _html.unescape(loc.get("name") or "").strip(),
             "date": d,
-            "ticketed": (offer.get("availability") or "").endswith("InStock"),
+            "ticketed": (offer.get("availability") or "").endswith(("InStock", "SoldOut")),
         }
     if not seen:
         raise SystemExit("hybridx: keine SportsEvent-JSON-LD-Blöcke gefunden — Layout geändert?")
