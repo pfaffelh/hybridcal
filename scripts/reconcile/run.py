@@ -227,7 +227,16 @@ def _fmt_change(c: FieldChange) -> str:
     return f"`{c.field}`: `{c.before!r}` → `{c.after!r}`"
 
 
-def render_pr_body(results: list[ReconcileResult], url_results) -> str:
+def _short_error(e: BaseException) -> str:
+    """One-line, length-capped error text for the PR body / annotations."""
+    msg = " ".join(str(e).split()).replace("`", "'")
+    if not isinstance(e, SystemExit):
+        msg = f"{type(e).__name__}: {msg}"
+    return msg[:200]
+
+
+def render_pr_body(results: list[ReconcileResult], url_results,
+                   failures: dict[str, str] | None = None) -> str:
     lines: list[str] = []
     lines.append("# HybridCal — wöchentlicher Reconciler-Lauf")
     lines.append("")
@@ -237,11 +246,22 @@ def render_pr_body(results: list[ReconcileResult], url_results) -> str:
     lines.append("Vergangene Events werden vom Reconciler **nicht angefasst**.")
     lines.append("")
 
+    if failures:
+        lines.append(f"## ⚠️ Ausgefallene Quellen ({len(failures)})")
+        lines.append("")
+        lines.append("Diese Formate wurden in diesem Lauf **nicht vollständig "
+                     "abgeglichen** — neue oder geänderte Events können fehlen:")
+        lines.append("")
+        for fmt, err in failures.items():
+            lines.append(f"- **{fmt}** — `{err}`")
+        lines.append("")
+
     any_data = any(r.updated or r.new_events or r.disappeared or r.ambiguous for r in results)
     bs = broken_urls(url_results)
 
     if not any_data and not bs:
-        lines.append("## Keine Änderungen")
+        lines.append("## Keine Änderungen" + (
+            " bei den übrigen Formaten" if failures else ""))
         lines.append("")
         lines.append(f"{len(url_results)} URLs geprüft, alle OK.")
         return "\n".join(lines)
@@ -322,27 +342,36 @@ def main() -> int:
         print("[*] dry-run: no YAMLs will be modified", file=sys.stderr)
 
     results: list[ReconcileResult] = []
+    failures: dict[str, str] = {}
     for fmt in fmts:
         print(f"[{fmt}] reconciling…", file=sys.stderr)
         try:
             r = reconcile_format(fmt, dry_run=dry_run)
         except SystemExit as e:
             print(f"[{fmt}] skipped: {e}", file=sys.stderr)
+            failures[fmt] = _short_error(e)
             continue
         except Exception as e:
             print(f"[{fmt}] FAILED: {type(e).__name__}: {e}", file=sys.stderr)
+            failures[fmt] = _short_error(e)
             continue
         results.append(r)
         print(f"[{fmt}] {len(r.updated)} updated · "
               f"{len(r.new_events)} new · "
               f"{len(r.disappeared)} disappeared", file=sys.stderr)
 
+    # Without file changes no PR is opened — the annotation still shows the
+    # outage on the Actions run page.
+    if os.environ.get("GITHUB_ACTIONS"):
+        for fmt, err in failures.items():
+            print(f"::warning title=Reconciler: {fmt} ausgefallen::{err}")
+
     print("[*] running URL health check…", file=sys.stderr)
     url_results = check_all()
     print(f"[*] {len(url_results)} URLs checked, "
           f"{len(broken_urls(url_results))} broken", file=sys.stderr)
 
-    body = render_pr_body(results, url_results)
+    body = render_pr_body(results, url_results, failures)
     out = os.environ.get("RECONCILE_REPORT")
     if out:
         Path(out).write_text(body)

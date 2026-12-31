@@ -372,6 +372,11 @@ geht durch menschliches Review.
    Future-Events (alle Formate, inkl. `other`) per HEAD/GET. Defekte URLs
    landen als Block im PR-Body, ohne Auto-Fix.
 
+**Ausgefallene Quellen** (HTTP-Fehler, fehlender Key, Layout geändert)
+stehen als Block "⚠️ Ausgefallene Quellen" ganz oben im PR-Body und als
+Warnung auf der Actions-Seite. Ohne Datenänderung entsteht kein PR → dann
+nur dort sichtbar.
+
 **Bootstrap (einmalig pro Format):**
 
 Bevor der Reconciler im Steady-State läuft, muss jede bestehende
