@@ -1,0 +1,18 @@
+slug: deka-lausanne-2027-05
+name: 2027 DEKA FIT Lausanne
+format: deka
+date_start: 2027-05-22
+date_end: 2027-05-23
+location:
+  city: Lausanne
+  country: "CH"
+  venue: BEAULIEU - Lausanne
+  lat: 46.5293439
+  lon: 6.6206911
+url: "https://tickets-chdk.spartan.com/event/12"
+status: confirmed
+source: scraped
+source_id: "12118"
+categories:
+  - deka-fit-singles
+  - deka-fit-pairs
