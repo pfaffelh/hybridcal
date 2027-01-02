@@ -1,15 +1,16 @@
 slug: hybridx-stockholm-2027-05
 name: HybridX Stockholm
 format: hybridx
-date_start: 2027-05-15
-date_end: 2027-05-15
+date_start: 2027-05-16
+date_end: 2027-05-16
 location:
+  venue: Avicii Arena
   city: Stockholm
   country: SE
   lat: 59.3251
   lon: 18.0711
 url: "https://hybridx.fit/en/checkout?event=event%3A019ebaa9-145a-7b2e-828c-ea183737a329"
-status: tentative
+status: confirmed
 source: scraped
 categories:
   - singles-open-men
